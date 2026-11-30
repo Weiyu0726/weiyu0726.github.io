@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/page/midivla/scroll-story.css?v=20261011">
   <link rel="stylesheet" href="/page/midivla/discovery.css?v=20261130-finding-captions">
   <link rel="stylesheet" href="/page/midivla/clean-layout.css?v=20261123-demo-position">
-  <link rel="stylesheet" href="/page/midivla/representation-diagram.css?v=s1-copy-motion">
+  <link rel="stylesheet" href="/page/midivla/representation-diagram.css?v=s1-stack-split">
   <script src="/page/midivla/assets/noise-experiments.js?v=20260925-layer1-35000" defer></script>
   <script src="/page/midivla/journey-data.js?v=20261011-confirmed-stages" defer></script>
   <script src="/page/midivla/storyboard-data.js?v=20261009" defer></script>
@@ -230,7 +230,7 @@
             </article>
             <article class="representation-model model-midivla" data-model="midivla">
               <header><h3>MiDiVLA</h3><span class="rv-ours-label">Action gets its own bottleneck.</span></header>
-<svg class="rv-model-art" viewBox="0 0 460 322" role="img" aria-label="Top: the first scale supplies nine action indices for VLA training. Bottom: the second and third scales retain visual context for reconstruction"><defs><filter id="rv-shadow-midivla" x="-30%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#536574" flood-opacity=".10"/></filter></defs><defs><marker id="rv-index-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#d67b3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><ellipse cx="176" cy="306" rx="83" ry="7" class="rv-ground"/><g class="rv-plane "><g transform="matrix(1 -.18 .38 .72 83 218)"><rect class="rv-plane-sheet" x="-5" y="-5" width="128" height="128" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="3">
+<svg class="rv-model-art" viewBox="0 0 460 322" role="img" aria-label="Three stacked scales separate. S1 supplies nine action indices for VLA training, while S2 and S3 stay together as visual context for reconstruction."><defs><filter id="rv-shadow-midivla" x="-30%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#536574" flood-opacity=".10"/></filter></defs><defs><marker id="rv-index-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#d67b3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><ellipse cx="176" cy="306" rx="83" ry="7" class="rv-ground rv-stack-plane rv-stack-s3"/><g class="rv-plane rv-stack-plane rv-stack-s3"><g transform="matrix(1 -.18 .38 .72 83 218)"><rect class="rv-plane-sheet" x="-5" y="-5" width="128" height="128" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="3">
                   <rect class="rd-token rd-s2" x="3.00" y="3.00" width="17.60" height="17.60" rx="3"/>
                   <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="5.99" y="5.99" width="11.62" height="11.62"/>
                   <rect class="rd-token rd-s3" x="26.60" y="3.00" width="17.60" height="17.60" rx="3"/>
@@ -280,7 +280,7 @@
                   <rect class="rd-token rd-s3" x="73.80" y="97.40" width="17.60" height="17.60" rx="3"/>
                   <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="76.79" y="100.39" width="11.62" height="11.62"/>
                   <rect class="rd-token rd-s2" x="97.40" y="97.40" width="17.60" height="17.60" rx="3"/>
-                  <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="100.39" y="100.39" width="11.62" height="11.62"/></g></g></g><g class="rv-plane "><g transform="matrix(1 -.18 .38 .72 47 181)"><rect class="rv-plane-sheet" x="-5" y="-5" width="128" height="128" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="2">
+                  <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="100.39" y="100.39" width="11.62" height="11.62"/></g></g></g><g class="rv-plane rv-stack-plane rv-stack-s2"><g transform="matrix(1 -.18 .38 .72 47 181)"><rect class="rv-plane-sheet" x="-5" y="-5" width="128" height="128" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="2">
                   <rect class="rd-token rd-s2" x="3.00" y="3.00" width="23.50" height="23.50" rx="3"/>
                   <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="6.99" y="6.99" width="15.51" height="15.51"/>
                   <rect class="rd-token rd-s3" x="32.50" y="3.00" width="23.50" height="23.50" rx="3"/>
@@ -312,7 +312,7 @@
                   <rect class="rd-token rd-s2" x="62.00" y="91.50" width="23.50" height="23.50" rx="3"/>
                   <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="66.00" y="95.50" width="15.51" height="15.51"/>
                   <rect class="rd-token rd-s3" x="91.50" y="91.50" width="23.50" height="23.50" rx="3"/>
-                  <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="95.50" y="95.50" width="15.51" height="15.51"/></g></g></g><g class="rv-action-lift"><g class="rv-plane "><g transform="matrix(1 -.18 .38 .72 26 36)"><rect class="rv-plane-sheet" x="-5" y="-5" width="120" height="120" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="1">
+                  <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="95.50" y="95.50" width="15.51" height="15.51"/></g></g></g><g class="rv-plane rv-stack-plane rv-stack-s1"><g transform="matrix(1 -.18 .38 .72 26 36)"><rect class="rv-plane-sheet" x="-5" y="-5" width="120" height="120" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="1">
                   <rect class="rd-token rd-s1 rv-source-pick" style="--index-order:0" x="3.00" y="3.00" width="30.67" height="30.67" rx="3"/>
                   <use class="rv-cell-mark rv-cell-action" href="#rv-action-mark" x="8.21" y="8.21" width="20.24" height="20.24"/>
                   <rect class="rd-token rd-s1 rv-source-pick" style="--index-order:1" x="39.67" y="3.00" width="30.67" height="30.67" rx="3"/>
@@ -330,7 +330,7 @@
                   <rect class="rd-token rd-s1 rv-source-pick" style="--index-order:7" x="39.67" y="76.33" width="30.67" height="30.67" rx="3"/>
                   <use class="rv-cell-mark rv-cell-action" href="#rv-action-mark" x="44.88" y="81.54" width="20.24" height="20.24"/>
                   <rect class="rd-token rd-s1 rv-source-pick" style="--index-order:8" x="76.33" y="76.33" width="30.67" height="30.67" rx="3"/>
-                  <use class="rv-cell-mark rv-cell-action" href="#rv-action-mark" x="81.54" y="81.54" width="20.24" height="20.24"/></g></g></g><path d="M150 35 H256" class="rv-action-leader"/><g class="rv-callout rv-callout-action" transform="translate(256 9)">
+                  <use class="rv-cell-mark rv-cell-action" href="#rv-action-mark" x="81.54" y="81.54" width="20.24" height="20.24"/></g></g></g><g class="rv-split-labels"><path d="M150 35 H256" class="rv-action-leader"/><g class="rv-callout rv-callout-action" transform="translate(256 9)">
                   <rect width="137" height="52" rx="11"/>
                   <use href="#rv-action-mark" x="10" y="12" width="28" height="28"/>
                   <text x="47" y="18" class="rv-callout-scale">S1</text>
@@ -374,19 +374,19 @@
                       <g class="rv-label-token"><rect class="rv-index" x="-6" y="-6" width="12" height="12" rx="2"/><use class="rv-cell-mark rv-cell-action" href="#rv-action-mark" x="-5" y="-5" width="10" height="10"/></g>
                     </g>
                   </g><text x="337" y="133" text-anchor="middle" class="rv-vla-label">VLA supervision</text></g>
-                <path d="M191 197 H264 M232 245 H264 M264 197 V245 M264 221 H285" class="rv-context-leader"/><g class="rv-callout rv-callout-context" transform="translate(285 197)">
+                <g class="rv-split-labels"><path d="M191 197 H264 M232 245 H264 M264 197 V245 M264 221 H285" class="rv-context-leader"/><g class="rv-callout rv-callout-context" transform="translate(285 197)">
                   <rect width="162" height="48" rx="10"/>
                   <use href="#rv-context-mark" x="9" y="12" width="24" height="24"/>
                   <text x="40" y="17" class="rv-callout-scale">S2 + S3</text>
                   <text x="40" y="36" class="rv-callout-role">Visual context</text>
-                </g></svg>
+                </g></g></svg>
               <div class="rv-model-caption"><strong>Action for the policy.<br class="rv-mobile-break"> Context for reconstruction.</strong><p>Bottleneck + temporal composition</p></div>
               <p class="sr-only">S1 · Action bottleneck. S2 + S3 · Residual context. S1 indices → VLA labels. One shared codebook across scales, within this independently trained model. The source S1 grid stays intact while copies of its indices are routed to VLA.</p>
             </article>
           </div>
         </div>
         <div class="evidence-footer"><p>Separate models, not branches. Token roles are schematic; action concentration is tested in the findings below.</p></div>
-        <p class="sr-only" id="representation-description">Three independent representation designs are compared using the same observed video transition. The orange parallel gripper marks motion between frames. The blue-green viewfinder around an object marks the appearance of the scene. These symbols illustrate information types; they are not decoded components, measured factors, or code values. A single-scale latent can mix action with appearance. Multi-scale residual quantization changes resolution but reconstruction alone does not enforce action-context separation. MiDiVLA's degeneration constraint encourages a first-scale action bottleneck, with residual visual context at S2 and S3. Temporal composition additionally encourages reusable transition embeddings. Only S1 discrete indices supply pseudo action labels for VLA training; S2 and S3 remain context for visual reconstruction. The animation highlights the S1 grid cells in reading order and copies their nine indices into the VLA label row; it does not sort information out of other scales or empty the source. This does not guarantee perfect exclusivity. Each multi-scale model has its own codebook, shared only across its scales.</p>
+        <p class="sr-only" id="representation-description">Three independent representation designs are compared using the same observed video transition. The orange parallel gripper marks motion between frames. The blue-green viewfinder around an object marks the appearance of the scene. These symbols illustrate information types; they are not decoded components, measured factors, or code values. A single-scale latent can mix action with appearance. Multi-scale residual quantization changes resolution but reconstruction alone does not enforce action-context separation. MiDiVLA's degeneration constraint encourages a first-scale action bottleneck, with residual visual context at S2 and S3. Temporal composition additionally encourages reusable transition embeddings. Only S1 discrete indices supply pseudo action labels for VLA training; S2 and S3 remain context for visual reconstruction. The animation begins with all three scales stacked. S1 lifts away from S2 and S3 before copies of its nine indices move into the VLA label row. The full S1 grid stays visible. This does not guarantee perfect exclusivity. Each multi-scale model has its own codebook, shared only across its scales.</p>
       </div>
     </div>
     <div class="chapter-turn" data-next="finding-one"><p><span class="turn-observation">The key is where action lives, not just how many scales we use.</span><strong>Why isn't multi-scale reconstruction enough?</strong><span class="turn-test">Finding 1 &middot; Start with the unconstrained multi-scale model.</span></p><a href="#finding-one" aria-label="Continue to Finding 1">&darr;</a></div>
