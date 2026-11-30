@@ -233,6 +233,10 @@
 
   function createDiagramMotionControl(document, diagram, footer, options) {
     var paused = true;
+    var preference = options.optInMotionPreference;
+    function awaitsOptIn() {
+      return preference && preference.matches && !diagram.classList.contains('is-motion-opted-in');
+    }
     var toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'icon-button diagram-motion-toggle';
@@ -245,7 +249,8 @@
     function setPaused(value) {
       paused = value;
       diagram.classList.toggle('is-motion-paused', value);
-      var label = value ? 'Resume animation' : 'Pause animation';
+      var playLabel = awaitsOptIn() ? 'Play animation' : 'Resume animation';
+      var label = value ? playLabel : 'Pause animation';
       toggle.title = label;
       toggle.setAttribute('aria-label', label);
       icon.src = '/page/midivla/assets/icons/' + (value ? 'play' : 'pause') + '.svg';
@@ -253,8 +258,15 @@
     var playback = createScenePlayback({
       play: function () { setPaused(false); },
       pause: function () { setPaused(true); },
-      allowed: options.allowed,
-      explicitAllowed: options.explicitAllowed
+      allowed: function () { return options.allowed() && !awaitsOptIn(); },
+      explicitAllowed: options.explicitAllowed,
+      beforePlay: function () {
+        if (preference && preference.matches) diagram.classList.add('is-motion-opted-in');
+      }
+    });
+    if (preference) preference.addEventListener('change', function () {
+      diagram.classList.toggle('is-motion-opted-in', false);
+      playback.refresh();
     });
     toggle.addEventListener('click', function () {
       if (paused) playback.userPlay();
@@ -725,61 +737,75 @@
       video.tabIndex = -1;
       video.removeAttribute('title');
       video.removeAttribute('aria-keyshortcuts');
-      var inspection = null;
-      if (video.id === 'finding-two-film') {
-        var noiseInput = $('#f2-scene-noise');
-        inspection = createNoiseInspection({
-          ready: function () { return video.readyState >= 1; },
-          pause: function () { video.pause(); },
-          seek: function (time) { video.currentTime = time; },
-          show: function (percent) {
-            noiseInput.value = percent;
-            noiseInput.setAttribute('aria-valuetext', percent + '% test noise');
-            $('#f2-scene-noise-value').textContent = percent + '%';
-          }
-        });
-        noiseInput.addEventListener('input', function () {
-          playback.userPause();
-          inspection.select(noiseInput.value);
-        });
-        video.addEventListener('loadedmetadata', inspection.loaded);
-        video.addEventListener('timeupdate', function () { inspection.observe(video.currentTime); });
-        video.addEventListener('seeked', function () { inspection.observe(video.currentTime); });
-      }
       var playback = createScenePlayback({
         play: function () { return video.play(); },
         pause: function () { video.pause(); },
         reset: function () { video.currentTime = 0; },
         duration: function () { return video.duration; },
         seek: function (time) { video.currentTime = time; },
-        beforePlay: function () { if (inspection) inspection.clear(); },
-        beforeSeek: function () { if (inspection) inspection.clear(); },
-        allowed: function () { return !media.matches && !document.hidden && !$('dialog[open]') && !(inspection && inspection.isManual()); },
+        allowed: function () { return !media.matches && !document.hidden && !$('dialog[open]'); },
         explicitAllowed: function () { return !document.hidden && !$('dialog[open]'); }
       });
       ambientScenes.set(video, playback);
       createSceneControls(document, video, playback);
     });
     $$('.representation-live').forEach(function (diagram) {
+      var supportsOptIn = diagram.id === 'representation-diagram';
       var diagramAllowed = function () {
-        return !media.matches && !document.hidden && !$('dialog[open]');
+        return (supportsOptIn || !media.matches) && !document.hidden && !$('dialog[open]');
       };
       var playback = createDiagramMotionControl(document, diagram,
         $('.evidence-footer', diagram.parentElement), {
           allowed: diagramAllowed,
-          explicitAllowed: diagramAllowed
+          explicitAllowed: diagramAllowed,
+          optInMotionPreference: supportsOptIn ? media : null
         });
       ambientScenes.set(diagram, playback);
       if (!window.IntersectionObserver) playback.enter();
     });
+    var liveFinding = $('#f2-live');
+    if (liveFinding) {
+      var focusButton = $('[data-f2-play]', liveFinding.closest('.ambient-figure'));
+      focusButton.setAttribute('aria-controls', liveFinding.id);
+      var focusSteps = ['trained', 'earlier', 'choice'];
+      var canHighlight = function () { return !document.hidden && !$('dialog[open]'); };
+      var focusLoop = createPlayback({
+        delay: 3600,
+        allowed: canHighlight,
+        advance: function () {
+          var current = focusSteps.indexOf(liveFinding.dataset.focus);
+          liveFinding.dataset.focus = focusSteps[(current + 1) % focusSteps.length];
+        },
+        change: function (running) {
+          liveFinding.classList.toggle('is-motion-paused', !running);
+          var label = running ? 'Pause animation' : 'Resume animation';
+          focusButton.title = label;
+          focusButton.setAttribute('aria-label', label);
+          $('img', focusButton).src = '/page/midivla/assets/icons/' + (running ? 'pause' : 'play') + '.svg';
+        }
+      });
+      var livePlayback = createScenePlayback({
+        play: focusLoop.start, pause: focusLoop.stop,
+        allowed: function () { return !media.matches && canHighlight(); },
+        explicitAllowed: canHighlight
+      });
+      focusButton.addEventListener('click', function () {
+        if (focusLoop.isRunning()) livePlayback.userPause();
+        else livePlayback.userPlay();
+      });
+      focusLoop.stop();
+      ambientScenes.set(liveFinding, livePlayback);
+      if (!window.IntersectionObserver) livePlayback.enter();
+    }
     if (window.IntersectionObserver) {
       var sceneObserver = new window.IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var playback = ambientScenes.get(entry.target);
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) playback.enter();
+          var visibleThreshold = entry.target.matches('.representation-live, #f2-live') ? 0.15 : 0.6;
+          if (entry.isIntersecting && entry.intersectionRatio >= visibleThreshold) playback.enter();
           else playback.leave();
         });
-      }, {threshold: [0, 0.6]});
+      }, {threshold: [0, 0.15, 0.6]});
       ambientScenes.forEach(function (_, video) { sceneObserver.observe(video); });
     }
 
@@ -981,10 +1007,25 @@
 
     if (records && dataset) {
       var f2Slider = $('#f2-noise');
+      var liveSlider = $('#f2-scene-noise');
+      var liveValue = $('#f2-scene-noise-value');
+      var detailStatus = statusFor($('#measured-noise-sweep'), $('#f2-status'));
       var f2State = { percent: Number(f2Slider.value) };
       var f2Transaction = createFrameTransaction({
         loadImage: loadImage,
-        status: statusFor($('#measured-noise-sweep'), $('#f2-status')),
+        status: function (state, message) {
+          detailStatus(state, message);
+          if (liveFinding) liveFinding.setAttribute('aria-busy', String(state === 'loading'));
+          if (state !== 'error') return;
+          var previous = $('#f2-records').dataset.percent;
+          f2State.percent = Number(previous);
+          f2Slider.value = previous;
+          if (liveSlider) {
+            liveSlider.value = previous;
+            liveSlider.setAttribute('aria-valuetext', previous + '% test noise');
+            liveValue.textContent = previous + '% · Could not load selection';
+          }
+        },
         commit: function (snapshot) {
           $('#f2-before').src = snapshot.source;
           $('#f2-after').src = snapshot.target;
@@ -995,7 +1036,13 @@
             row.cells.forEach(function (cell) {
               var image = $('#f2-record-' + row.placement + '-' + cell.scale);
               image.src = cell.src;
-              image.alt = 'Model g' + row.placement + ', test noise at Scale ' + cell.scale + ', ' + snapshot.percent + '%';
+              image.alt = 'Model g' + row.placement + ' prediction, constrained at S' + row.placement +
+                ', tested with ' + snapshot.percent + '% noise at S' + cell.scale;
+              if (liveFinding) {
+                var liveImage = $('[data-f2-live-record="' + row.placement + ':' + cell.scale + '"]', liveFinding);
+                liveImage.src = cell.src;
+                liveImage.alt = image.alt;
+              }
               var relationship = cell.diagonal ? 'Constrained scale' : cell.upstream ? 'Upstream scale' : 'Downstream scale';
               $('[data-relation="' + row.placement + ':' + cell.scale + '"]').textContent = relationship;
             });
@@ -1004,6 +1051,12 @@
           f2Slider.setAttribute('aria-valuetext', snapshot.percent + '% noise');
           $('#f2-value').textContent = snapshot.percent + '%';
           $('#f2-records').dataset.percent = snapshot.percent;
+          if (liveFinding) {
+            liveFinding.dataset.percent = snapshot.percent;
+            liveSlider.value = snapshot.percent;
+            liveSlider.setAttribute('aria-valuetext', snapshot.percent + '% test noise');
+            liveValue.textContent = snapshot.percent + '%';
+          }
         }
       });
       function requestF2(percent) {
@@ -1018,6 +1071,11 @@
       });
       attachTransport('f2', f2Playback, function () { return requestF2(0); });
       f2Slider.addEventListener('input', function () { f2Playback.stop(); requestF2(f2Slider.value); });
+      if (liveFinding) liveSlider.addEventListener('input', function () {
+        f2Playback.stop();
+        liveSlider.setAttribute('aria-valuetext', liveSlider.value + '% test noise');
+        requestF2(liveSlider.value);
+      });
       requestF2(f2State.percent);
 
       if (window.IntersectionObserver) {
@@ -1032,7 +1090,7 @@
       }
     } else {
       $$('.experiment-status').forEach(function (status) { status.textContent = 'The recording data did not load. Reload the page to restore the experiment controls.'; });
-      $$('.experiment-transport button, .experiment-transport input').forEach(function (control) { control.disabled = true; });
+      $$('.experiment-transport button, .experiment-transport input, #f2-scene-noise').forEach(function (control) { control.disabled = true; });
     }
 
     document.addEventListener('visibilitychange', function () {

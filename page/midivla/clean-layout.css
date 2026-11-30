@@ -7,12 +7,13 @@
 .scroll-story .nav-wrap { max-width: var(--page-width); }
 .scroll-story .header { background: #fffffff7; border-color: #ededed; box-shadow: none; }
 .scroll-story nav a { font-size: 12px; }
-.scroll-story .story-overview { max-width: 1080px; padding-top: 40px; }
+.scroll-story .story-overview { max-width: 1080px; padding: 40px 0 0; }
 .overview-heading { gap: 10px; margin-bottom: 24px; }
 .overview-heading > p { font-size: 20px; line-height: 1.6; }
 .project-credits .authors { column-gap: 18px; }
 .project-credits .affiliations { color: #757b80; margin-top: 16px; }
-.project-resources { margin: 24px 0 32px; }
+.project-resources { margin: 24px 0 0; }
+.teaser-block { padding-bottom: 36px; }
 .original-teaser figcaption { border: 0; margin-top: 10px; }
 .scroll-story .story-prologue { padding: 64px 0 52px; max-width: 1080px; }
 .scroll-story .story-prologue h2 { font-size: 30px; line-height: 1.4; margin: 12px 0 16px; }
