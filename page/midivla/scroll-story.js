@@ -473,46 +473,141 @@
     };
   }
 
-  function mountSwapRoutes(document, window) {
-    var plates = Array.from(document.querySelectorAll('.swap-lanes'));
-    if (!plates.length) return;
+  function swapTransferState(elapsed) {
+    var time = elapsed % 10800;
+    function ramp(start, duration) {
+      return Math.min(1, Math.max(0, (time - start) / duration));
+    }
+    // The first action stays with its receiver while the second action crosses.
+    // Hide both at the destinations before resetting their positions at the next cycle.
+    return {down: ramp(900, 3200), up: ramp(4900, 3200), opacity: Math.min(ramp(0, 350), 1 - ramp(10000, 400))};
+  }
 
-    // Use the actual image centers; captions and gutters resize independently.
-    function align(lanes) {
+  function mountSwapRoutes(document, window, media) {
+    var plates = new Map();
+    document.querySelectorAll('.swap-lanes').forEach(function (lanes) {
       var svg = lanes.querySelector('.swap-routes');
+      var routes = Array.from(svg.querySelectorAll('[data-direction]'), function (path) {
+        return {
+          path: path,
+          packet: svg.querySelector('[data-rail="' + path.id + '"]'),
+          donor: lanes.querySelector('[data-scene="' + path.dataset.from + '"] .own img'),
+          receiver: lanes.querySelector('[data-scene="' + path.dataset.to + '"] .exchanged img'),
+          length: 0
+        };
+      });
+      plates.set(lanes, {svg: svg, routes: routes, visibility: 0, elapsed: 0});
+    });
+    if (!plates.size) return;
+
+    var resting = {down: 0, up: 0, opacity: 1};
+    function draw(plate, state) {
+      var moving = '';
+      plate.routes.forEach(function (route) {
+        var direction = route.path.dataset.direction;
+        var progress = state[direction];
+        if (progress > 0 && progress < 1) moving = direction;
+        var point = route.path.getPointAtLength(route.length * progress);
+        route.packet.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
+        route.packet.setAttribute('opacity', state.opacity);
+      });
+      plate.svg.dataset.moving = moving;
+    }
+
+    // Cross from the donor's own S1 to the prediction using it in the other scene.
+    function align(plate) {
+      var svg = plate.svg;
       var bounds = svg.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
-      var centers = Array.from(lanes.querySelectorAll('.own img'), function (image) {
-        var box = image.getBoundingClientRect();
-        return Math.round(box.top - bounds.top + box.height / 2);
+      svg.setAttribute('viewBox', '0 0 ' + bounds.width + ' ' + bounds.height);
+      plate.routes.forEach(function (route) {
+        var rail = route.path;
+        var donor = route.donor.getBoundingClientRect();
+        var receiver = route.receiver.getBoundingClientRect();
+        var x1 = donor.right - bounds.left, y1 = donor.top + donor.height / 2 - bounds.top;
+        var x2 = receiver.left - bounds.left, y2 = receiver.top + receiver.height / 2 - bounds.top;
+        var left = x1 + (x2 - x1) * .22, right = x2 - (x2 - x1) * .22;
+        var middle = (y1 + y2) / 2;
+        // Let the two rails cross once in the middle, even in a narrow phone gutter.
+        var crossing = Math.sign(y2 - y1) * Math.min(Math.abs(y2 - y1) * .24, (x2 - x1) * .48);
+        rail.setAttribute('d', 'M' + x1 + ' ' + y1 +
+          ' C' + left + ' ' + y1 + ' ' + left + ' ' + y1 + ' ' + left + ' ' + (middle - crossing) +
+          ' C' + left + ' ' + middle + ' ' + right + ' ' + middle + ' ' + right + ' ' + (middle + crossing) +
+          ' C' + right + ' ' + y2 + ' ' + right + ' ' + y2 + ' ' + x2 + ' ' + y2);
+        route.length = rail.getTotalLength();
       });
-      var width = Math.round(bounds.width);
-      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + Math.round(bounds.height));
-      svg.querySelectorAll('[data-direction]').forEach(function (rail) {
-        var down = rail.dataset.direction === 'down';
-        var start = centers[down ? 0 : 1], end = centers[down ? 1 : 0];
-        rail.setAttribute('d', 'M10 ' + start + ' H20 C' + Math.round(width * .39) + ' ' + start +
-          ' ' + Math.round(width * .61) + ' ' + end + ' ' + (width - 21) + ' ' + end + ' H' + (width - 4));
-      });
+      draw(plate, plate.elapsed ? swapTransferState(plate.elapsed) : resting);
+      svg.classList.add('aligned');
     }
+    plates.forEach(align);
     if (window.ResizeObserver) {
       var sizeObserver = new window.ResizeObserver(function (entries) {
-        entries.forEach(function (entry) { align(entry.target); });
+        var changed = new Set(entries.map(function (entry) { return entry.target.closest('.swap-lanes'); }));
+        changed.forEach(function (lanes) { align(plates.get(lanes)); });
       });
-      plates.forEach(function (lanes) { sizeObserver.observe(lanes); });
+      plates.forEach(function (plate, lanes) {
+        sizeObserver.observe(lanes);
+        lanes.querySelectorAll('.swap-prediction').forEach(function (figure) { sizeObserver.observe(figure); });
+      });
     } else {
-      plates.forEach(align);
       window.addEventListener('resize', function () { plates.forEach(align); });
+    }
+    var active = null;
+    var frame = null;
+    var previousTime = null;
+    function animate(now) {
+      if (previousTime !== null) active.elapsed += Math.min(64, now - previousTime);
+      previousTime = now;
+      draw(active, swapTransferState(active.elapsed));
+      frame = window.requestAnimationFrame(animate);
+    }
+    function selectPlate() {
+      var next = null;
+      if (!media.matches && !document.hidden) {
+        plates.forEach(function (plate) {
+          if (plate.visibility > 0 && (!next || plate.visibility > next.visibility)) next = plate;
+        });
+      }
+      if (next === active) return;
+      window.cancelAnimationFrame(frame);
+      active = next;
+      previousTime = null;
+      if (active) {
+        if (active.elapsed === 0) active.elapsed = 350;
+        frame = window.requestAnimationFrame(animate);
+      }
+    }
+    function visible(lanes, ratio) {
+      var plate = plates.get(lanes);
+      plate.visibility = ratio;
+      if (ratio === 0 && plate.elapsed) {
+        plate.elapsed = 0;
+        draw(plate, resting);
+      }
     }
     if (window.IntersectionObserver) {
       var observer = new window.IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.intersectionRatio >= .4) entry.target.classList.add('is-exchanging');
-          else if (!entry.isIntersecting) entry.target.classList.remove('is-exchanging');
+        entries.forEach(function (entry) { visible(entry.target, entry.intersectionRatio); });
+        selectPlate();
+      }, {threshold: [0, .1, .25, .4, .6, .8, 1]});
+      plates.forEach(function (plate, lanes) { observer.observe(lanes); });
+    } else {
+      function checkVisibility() {
+        plates.forEach(function (plate, lanes) {
+          var r = lanes.getBoundingClientRect();
+          visible(lanes, Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height));
         });
-      }, {threshold: [0, .4]});
-      plates.forEach(function (lanes) { observer.observe(lanes); });
+        selectPlate();
+      }
+      window.addEventListener('scroll', checkVisibility, {passive: true});
+      window.addEventListener('resize', checkVisibility);
+      checkVisibility();
     }
+    document.addEventListener('visibilitychange', selectPlate);
+    media.addEventListener('change', function () {
+      selectPlate();
+      if (media.matches) plates.forEach(function (plate) { plate.elapsed = 0; draw(plate, resting); });
+    });
   }
 
   function mountTaskVideos(document, window, media) {
@@ -676,7 +771,7 @@
 
     mountTaskCarousel(document, window, media);
     mountTaskVideos(document, window, media);
-    mountSwapRoutes(document, window);
+    mountSwapRoutes(document, window, media);
 
     if (window.IntersectionObserver) {
       var emblemObserver = new window.IntersectionObserver(function (entries) {
@@ -1326,6 +1421,7 @@
   }
 
   return Object.freeze({
+    swapTransferState: swapTransferState,
     mountTaskVideos: mountTaskVideos,
     createTaskAutoScroll: createTaskAutoScroll,
     taskCarouselDestination: taskCarouselDestination,
