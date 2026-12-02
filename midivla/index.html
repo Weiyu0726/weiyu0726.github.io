@@ -8,20 +8,29 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="/page/midivla/styles.css?v=findings-reader-1">
   <link rel="stylesheet" href="/page/midivla/scroll-story.css?v=20261011">
-  <link rel="stylesheet" href="/page/midivla/discovery.css?v=20261130-finding-captions">
-  <link rel="stylesheet" href="/page/midivla/clean-layout.css?v=20261123-demo-position">
-  <link rel="stylesheet" href="/page/midivla/representation-diagram.css?v=s1-stack-split">
+  <link rel="stylesheet" href="/page/midivla/discovery.css?v=tokens-centered-2">
+  <link rel="stylesheet" href="/page/midivla/clean-layout.css?v=residual-chain">
+  <link rel="stylesheet" href="/page/midivla/representation-diagram.css?v=light-chapters-4">
+  <link rel="stylesheet" href="/page/midivla/overview-intro.css?v=section-rhythm-4">
   <script src="/page/midivla/assets/noise-experiments.js?v=20260925-layer1-35000" defer></script>
   <script src="/page/midivla/journey-data.js?v=20261011-confirmed-stages" defer></script>
   <script src="/page/midivla/storyboard-data.js?v=20261009" defer></script>
-  <script src="/page/midivla/scroll-story.js?v=20261130-s1-motion" defer></script>
+  <script src="/page/midivla/scroll-story.js?v=section-navigation-4" defer></script>
 <link rel="canonical" href="https://weiyu0726.github.io/midivla/">
 </head>
 <body class="scroll-story">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header"><div class="nav-wrap">
   <a class="wordmark" href="#overview" aria-label="MiDiVLA home">MiDi<span>VLA</span></a>
-  <nav aria-label="Main navigation"><a href="#demos">Robot tasks</a><a href="#lapa">Method</a><a href="#finding-one">Findings</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
+  <nav aria-label="Main navigation">
+    <a href="#demos">Robot tasks</a>
+    <a href="#lapa">Representation</a>
+    <a href="#finding-one">Findings</a>
+    <a href="#cross-scene-swap">Transfer</a>
+    <a href="#temporal-composition">Training</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Cite</a>
+  </nav>
 </div></header>
 <main id="main">
 <section class="story-overview wrap" id="overview">
@@ -30,7 +39,11 @@
     <p class="authors"><span class="author-name">Weiyu Zhao<sup>1</sup></span><span class="author-name">Haozhe Xie<sup>2</sup></span><span class="author-name">Shuo Yang<sup>3</sup></span><span class="author-name">Sizhe Zhao<sup>1</sup></span><span class="author-name">Huan Wang<sup>4</sup></span><span class="author-name">Shuigen Wang<sup>5</sup></span><span class="author-name">Qinglin Liu<sup>1</sup></span><span class="author-name">Chenyang Wang<sup>1</sup></span><span class="author-name">Shengping Zhang<sup>1</sup></span><span class="author-name">Xiangyang Ji<sup>6</sup></span></p>
     <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology</span><span><sup>2</sup> Nanyang Technological University</span><span><sup>3</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>4</sup> Shandong University</span><span><sup>5</sup> Raytron Technology Co., Ltd.</span><span><sup>6</sup> Tsinghua University</span></p>
   </div>
-  <div class="project-resources" aria-label="Project resources, coming soon"><span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/file-text.svg" width="18" height="18" alt="">arXiv</span><span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/code-xml.svg" width="18" height="18" alt="">GitHub</span><span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/database.svg" width="18" height="18" alt="">Hugging Face</span></div>
+  <div class="project-resources" role="group" aria-label="Project resources">
+    <span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/file-text.svg" width="18" height="18" alt="">arXiv</span>
+    <span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/code-xml.svg" width="18" height="18" alt="">GitHub</span>
+    <span class="resource-unavailable" role="link" aria-disabled="true" title="Coming soon"><img class="icon" src="/page/midivla/assets/icons/database.svg" width="18" height="18" alt="">Hugging Face</span>
+  </div>
 </section>
 <section class="task-showcase wrap" id="demos" aria-label="Real-world task videos">
   <div id="task-carousel" class="task-examples" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Real-world task videos">
@@ -40,14 +53,6 @@
     <figure class="task-example" role="group" aria-roledescription="slide" aria-label="4 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-04-poster.jpg" aria-label="Robot placing a banana in a basket"><source src="/page/midivla/videos/robot-task-04.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the banana in the basket.</figcaption></figure>
     <figure class="task-example" role="group" aria-roledescription="slide" aria-label="5 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-05-poster.jpg" aria-label="Robot placing a cucumber in a basket"><source src="/page/midivla/videos/robot-task-05.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the cucumber in the basket.</figcaption></figure>
   </div>
-</section>
-<div class="teaser-block wrap">
-  <figure class="original-teaser"><button type="button" data-figure="teaser" data-title="MiDiVLA - Original teaser" aria-label="Enlarge the original MiDiVLA teaser"><img src="/page/midivla/assets/figure-teaser.webp" width="1658" height="919" alt="Original MiDiVLA teaser showing video frame pairs, single-scale and multi-scale latent quantization, and quantitative comparisons"></button></figure>
-</div>
-<section class="story-prologue wrap" aria-labelledby="story-question">
-  <span class="section-kicker">THE METHOD</span>
-  <h2 id="story-question">From video to robot actions.</h2>
-  <p>MiDiVLA learns to label actions from pairs of video frames. We pretrain a policy on those labels, then fine-tune it on robot demonstrations for tasks like the ones above.</p>
 </section>
 <div class="story-body" id="findings">
 <section class="story-chapter evidence-chapter ambient-chapter representation-chapter" id="lapa" data-chapter="lapa">
@@ -72,7 +77,14 @@
             </svg>
           <div class="rv-source">
             <div class="rv-frame-pair"><figure><img src="/page/midivla/assets/f1-start.webp" width="800" height="820" alt="Observed Before: toy outside the basket"><figcaption>Before</figcaption></figure><span aria-hidden="true">&rarr;</span><figure><img src="/page/midivla/assets/f1-target.webp" width="800" height="820" alt="Observed After: toy moved into the basket"><figcaption>After</figcaption></figure></div>
-            <p class="rv-source-line">One transition.<br><strong>Three ways to represent it.</strong></p>
+            <div class="rv-scale-key" role="group" aria-label="Coarse-to-fine encoding in the two multi-scale models">
+              <ol class="rv-grid-order" aria-label="Encoding order">
+                <li><i aria-hidden="true"></i><b>S1</b> 3 × 3</li>
+                <li><i aria-hidden="true"></i><b>S2</b> 4 × 4</li>
+                <li><i aria-hidden="true"></i><b>S3</b> 5 × 5</li>
+              </ol>
+              <p><strong>Both multi-scale models start with S1.</strong> Its nine tokens give the coarsest estimate of the transition. S2 and S3 encode what remains.</p>
+            </div>
             <div class="rv-key" aria-label="Token roles">
             <span class="rv-role rv-role-action">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rv-action-mark"/></svg>
@@ -229,7 +241,7 @@
               <p class="sr-only">Coarse-to-fine residuals. Reconstruction alone does not isolate action. One shared codebook across scales, within this independently trained model.</p>
             </article>
             <article class="representation-model model-midivla" data-model="midivla">
-              <header><h3>MiDiVLA</h3><span class="rv-ours-label">Action gets its own bottleneck.</span></header>
+              <header><h3>MiDiVLA</h3><span class="rv-ours-label">We train S1 as the action bottleneck.</span></header>
 <svg class="rv-model-art" viewBox="0 0 460 322" role="img" aria-label="Three stacked scales separate. S1 supplies nine action indices for VLA training, while S2 and S3 stay together as visual context for reconstruction."><defs><filter id="rv-shadow-midivla" x="-30%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#536574" flood-opacity=".10"/></filter></defs><defs><marker id="rv-index-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#d67b3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><ellipse cx="176" cy="306" rx="83" ry="7" class="rv-ground rv-stack-plane rv-stack-s3"/><g class="rv-plane rv-stack-plane rv-stack-s3"><g transform="matrix(1 -.18 .38 .72 83 218)"><rect class="rv-plane-sheet" x="-5" y="-5" width="128" height="128" rx="7" filter="url(#rv-shadow-midivla)"/><g data-scale="3">
                   <rect class="rd-token rd-s2" x="3.00" y="3.00" width="17.60" height="17.60" rx="3"/>
                   <use class="rv-cell-mark rv-cell-context" href="#rv-context-mark" x="5.99" y="5.99" width="11.62" height="11.62"/>
@@ -389,68 +401,52 @@
         <p class="sr-only" id="representation-description">Three independent representation designs are compared using the same observed video transition. The orange parallel gripper marks motion between frames. The blue-green viewfinder around an object marks the appearance of the scene. These symbols illustrate information types; they are not decoded components, measured factors, or code values. A single-scale latent can mix action with appearance. Multi-scale residual quantization changes resolution but reconstruction alone does not enforce action-context separation. MiDiVLA's degeneration constraint encourages a first-scale action bottleneck, with residual visual context at S2 and S3. Temporal composition additionally encourages reusable transition embeddings. Only S1 discrete indices supply pseudo action labels for VLA training; S2 and S3 remain context for visual reconstruction. The animation begins with all three scales stacked. S1 lifts away from S2 and S3 before copies of its nine indices move into the VLA label row. The full S1 grid stays visible. This does not guarantee perfect exclusivity. Each multi-scale model has its own codebook, shared only across its scales.</p>
       </div>
     </div>
-    <div class="chapter-turn" data-next="finding-one"><p><span class="turn-observation">The key is where action lives, not just how many scales we use.</span><strong>Why isn't multi-scale reconstruction enough?</strong><span class="turn-test">Finding 1 &middot; Start with the unconstrained multi-scale model.</span></p><a href="#finding-one" aria-label="Continue to Finding 1">&darr;</a></div>
+    <div class="chapter-turn" data-next="finding-one"><p><span class="turn-observation">The unconstrained model uses all three scales to reconstruct the next frame.</span><strong>Which scale changes the predicted reach?</strong></p><a href="#finding-one" aria-label="Continue to Finding 1">&darr;</a></div>
   </div>
 </section>
 <section class="story-chapter evidence-chapter ambient-chapter scale-study-chapter" id="finding-one" data-chapter="finding-one">
   <div class="wrap">
     <header class="sheet-heading"><span class="chapter-number finding-emblem" data-finding="1"><span class="finding-mark" aria-hidden="true"><span class="emblem-grid" data-scale="1" style="--side:3;--grid-delay:0s"><i class="is-action" style="--token-delay:0.000s"></i><i style="--token-delay:0.025s"></i><i style="--token-delay:0.050s"></i><i style="--token-delay:0.075s"></i><i class="is-action" style="--token-delay:0.100s"></i><i style="--token-delay:0.125s"></i><i style="--token-delay:0.150s"></i><i style="--token-delay:0.175s"></i><i class="is-action" style="--token-delay:0.200s"></i></span><span class="emblem-grid" data-scale="2" style="--side:4;--grid-delay:0.2s"><i style="--token-delay:0.000s"></i><i style="--token-delay:0.025s"></i><i class="is-action" style="--token-delay:0.050s"></i><i style="--token-delay:0.075s"></i><i style="--token-delay:0.100s"></i><i style="--token-delay:0.125s"></i><i style="--token-delay:0.150s"></i><i class="is-action" style="--token-delay:0.175s"></i><i style="--token-delay:0.200s"></i><i style="--token-delay:0.225s"></i><i style="--token-delay:0.250s"></i><i style="--token-delay:0.275s"></i><i class="is-action" style="--token-delay:0.300s"></i><i style="--token-delay:0.325s"></i><i style="--token-delay:0.350s"></i><i style="--token-delay:0.375s"></i></span><span class="emblem-grid" data-scale="3" style="--side:5;--grid-delay:0.4s"><i class="is-action" style="--token-delay:0.000s"></i><i style="--token-delay:0.025s"></i><i style="--token-delay:0.050s"></i><i style="--token-delay:0.075s"></i><i style="--token-delay:0.100s"></i><i style="--token-delay:0.125s"></i><i class="is-action" style="--token-delay:0.150s"></i><i style="--token-delay:0.175s"></i><i style="--token-delay:0.200s"></i><i style="--token-delay:0.225s"></i><i style="--token-delay:0.250s"></i><i style="--token-delay:0.275s"></i><i class="is-action" style="--token-delay:0.300s"></i><i style="--token-delay:0.325s"></i><i style="--token-delay:0.350s"></i><i style="--token-delay:0.375s"></i><i style="--token-delay:0.400s"></i><i style="--token-delay:0.425s"></i><i class="is-action" style="--token-delay:0.450s"></i><i style="--token-delay:0.475s"></i><i style="--token-delay:0.500s"></i><i style="--token-delay:0.525s"></i><i style="--token-delay:0.550s"></i><i style="--token-delay:0.575s"></i><i class="is-action" style="--token-delay:0.600s"></i></span></span><span class="finding-label">FINDING <b>1</b></span></span><h2>Sensitivity without Exclusivity</h2></header>
-    <p class="chapter-question">Which scales carry action?</p>
     <div class="chapter-layout single-scene">
       <div class="chapter-visual ambient-figure" data-diagram="finding-one">
-        <div id="finding-one-diagram" class="representation-live scale-evidence-study" role="group" aria-label="Finding 1: reconstruction-only multi-scale perturbation evidence" aria-describedby="finding-one-description">
-          <aside class="representation-context">
-            <div class="observed-transition"><span class="study-eyebrow">Observed video pair</span><div class="observed-pair">
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-start.webp" width="800" height="820" alt="Observed Before: toy outside the basket"><figcaption>Before</figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-target.webp" width="800" height="820" alt="Observed After: toy moved into the basket"><figcaption>After / target</figcaption></figure>
-            </div></div>
-            <div class="single-scale-summary intervention-summary"><h3>One scale at a time</h3><p class="separate-model-note">Perturb S1, S2 or S3 before VQ.<br>The other two stay clean.</p><p class="separate-model-note">Compare each scale with its<br>own 0% reconstruction.</p></div>
-            <p class="schematic-note">Token colors are schematic.</p>
-          </aside>
-          <div class="multiscale-study">
-            <header class="study-heading"><div><h3>Multi-scale VQ-VAE</h3><p>Reconstruction-only baseline <span>&middot; No degeneration constraint</span></p></div><span class="shared-codebook">One shared codebook</span></header>
-            <div class="scale-evidence-columns">
-          <article class="scale-evidence" data-scale="1">
-            <div class="scale-identity"><svg class="scale-tokens" viewBox="0 0 80 80" aria-hidden="true"><g data-scale="1"><rect class="rd-token rd-s1" x="2" y="2" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.00s"/><rect class="rd-token rd-s1" x="28.666666666666668" y="2" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.08s"/><rect class="rd-token rd-s1" x="55.333333333333336" y="2" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.16s"/><rect class="rd-token rd-s1" x="2" y="28.666666666666668" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.24s"/><rect class="rd-token rd-s1" x="28.666666666666668" y="28.666666666666668" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.32s"/><rect class="rd-token rd-s1" x="55.333333333333336" y="28.666666666666668" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.40s"/><rect class="rd-token rd-s1" x="2" y="55.333333333333336" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.48s"/><rect class="rd-token rd-s1" x="28.666666666666668" y="55.333333333333336" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.56s"/><rect class="rd-token rd-s1" x="55.333333333333336" y="55.333333333333336" width="22.666666666666668" height="22.666666666666668" rx="2" style="--rd-token-delay:-0.64s"/></g></svg><div><span class="scale-name">S1<small>3 &times; 3</small></span><h3>Coarse structure</h3></div></div>
-            <p class="scale-effect">Global structure shifts; action also changes.</p>
-            <div class="scale-records-heading">Noise at <b>S1</b><span>Predictions</span></div>
-            <div class="scale-record-grid">
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s1-0.webp" width="800" height="820" alt="Recorded prediction with 0% noise at Scale 1; other scales clean"><figcaption><b>0%</b><span>Own baseline</span></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s1-1.webp" width="800" height="820" alt="Recorded prediction with 33% noise at Scale 1; other scales clean"><figcaption><b>33%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s1-2.webp" width="800" height="820" alt="Recorded prediction with 66% noise at Scale 1; other scales clean"><figcaption><b>66%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s1-3.webp" width="800" height="820" alt="Recorded prediction with 99% noise at Scale 1; other scales clean"><figcaption><b>99%</b></figcaption></figure>
+        <div id="finding-one-diagram" class="f1-comparison" role="group" aria-label="Finding 1 perturbation experiment" aria-describedby="finding-one-description">
+          <div class="f1-experiment">
+            <h3 class="chapter-question">Which scale captures the hand’s motion?</h3>
+            <div class="f1-inputs" role="group" aria-label="Observed video frames">
+              <figure><img src="/page/midivla/assets/f1-start.webp" width="1276" height="958" alt="A hand holds the toy to the left of the basket."><figcaption>Before</figcaption></figure>
+              <span class="f1-arrow" aria-hidden="true">→</span>
+              <figure><img src="/page/midivla/assets/f1-target.webp" width="1276" height="958" alt="The hand reaches over the basket with the toy."><figcaption>After</figcaption></figure>
             </div>
-          </article>
-          <article class="scale-evidence" data-scale="2">
-            <div class="scale-identity"><svg class="scale-tokens" viewBox="0 0 80 80" aria-hidden="true"><g data-scale="2"><rect class="rd-token rd-s2" x="2" y="2" width="16" height="16" rx="2" style="--rd-token-delay:-0.00s"/><rect class="rd-token rd-s2" x="22" y="2" width="16" height="16" rx="2" style="--rd-token-delay:-0.08s"/><rect class="rd-token rd-s2" x="42" y="2" width="16" height="16" rx="2" style="--rd-token-delay:-0.16s"/><rect class="rd-token rd-s2" x="62" y="2" width="16" height="16" rx="2" style="--rd-token-delay:-0.24s"/><rect class="rd-token rd-s2" x="2" y="22" width="16" height="16" rx="2" style="--rd-token-delay:-0.32s"/><rect class="rd-token rd-s2" x="22" y="22" width="16" height="16" rx="2" style="--rd-token-delay:-0.40s"/><rect class="rd-token rd-s2" x="42" y="22" width="16" height="16" rx="2" style="--rd-token-delay:-0.48s"/><rect class="rd-token rd-s2" x="62" y="22" width="16" height="16" rx="2" style="--rd-token-delay:-0.56s"/><rect class="rd-token rd-s2" x="2" y="42" width="16" height="16" rx="2" style="--rd-token-delay:-0.64s"/><rect class="rd-token rd-s2" x="22" y="42" width="16" height="16" rx="2" style="--rd-token-delay:-0.72s"/><rect class="rd-token rd-s2" x="42" y="42" width="16" height="16" rx="2" style="--rd-token-delay:-0.80s"/><rect class="rd-token rd-s2" x="62" y="42" width="16" height="16" rx="2" style="--rd-token-delay:-0.88s"/><rect class="rd-token rd-s2" x="2" y="62" width="16" height="16" rx="2" style="--rd-token-delay:-0.96s"/><rect class="rd-token rd-s2" x="22" y="62" width="16" height="16" rx="2" style="--rd-token-delay:-1.04s"/><rect class="rd-token rd-s2" x="42" y="62" width="16" height="16" rx="2" style="--rd-token-delay:-1.12s"/><rect class="rd-token rd-s2" x="62" y="62" width="16" height="16" rx="2" style="--rd-token-delay:-1.20s"/></g></svg><div><span class="scale-name">S2<small>4 &times; 4</small></span><h3>Strongest action sensitivity</h3></div></div>
-            <p class="scale-effect">Motion regresses toward Before.</p>
-            <div class="scale-records-heading">Noise at <b>S2</b><span>Predictions</span></div>
-            <div class="scale-record-grid">
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s2-0.webp" width="800" height="820" alt="Recorded prediction with 0% noise at Scale 2; other scales clean"><figcaption><b>0%</b><span>Own baseline</span></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s2-1.webp" width="800" height="820" alt="Recorded prediction with 33% noise at Scale 2; other scales clean"><figcaption><b>33%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s2-2.webp" width="800" height="820" alt="Recorded prediction with 66% noise at Scale 2; other scales clean"><figcaption><b>66%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s2-3.webp" width="800" height="820" alt="Recorded prediction with 99% noise at Scale 2; other scales clean"><figcaption><b>99%</b></figcaption></figure>
-            </div>
-          </article>
-          <article class="scale-evidence" data-scale="3">
-            <div class="scale-identity"><svg class="scale-tokens" viewBox="0 0 80 80" aria-hidden="true"><g data-scale="3"><rect class="rd-token rd-s3" x="2" y="2" width="12" height="12" rx="2" style="--rd-token-delay:-0.00s"/><rect class="rd-token rd-s3" x="18" y="2" width="12" height="12" rx="2" style="--rd-token-delay:-0.08s"/><rect class="rd-token rd-s3" x="34" y="2" width="12" height="12" rx="2" style="--rd-token-delay:-0.16s"/><rect class="rd-token rd-s3" x="50" y="2" width="12" height="12" rx="2" style="--rd-token-delay:-0.24s"/><rect class="rd-token rd-s3" x="66" y="2" width="12" height="12" rx="2" style="--rd-token-delay:-0.32s"/><rect class="rd-token rd-s3" x="2" y="18" width="12" height="12" rx="2" style="--rd-token-delay:-0.40s"/><rect class="rd-token rd-s3" x="18" y="18" width="12" height="12" rx="2" style="--rd-token-delay:-0.48s"/><rect class="rd-token rd-s3" x="34" y="18" width="12" height="12" rx="2" style="--rd-token-delay:-0.56s"/><rect class="rd-token rd-s3" x="50" y="18" width="12" height="12" rx="2" style="--rd-token-delay:-0.64s"/><rect class="rd-token rd-s3" x="66" y="18" width="12" height="12" rx="2" style="--rd-token-delay:-0.72s"/><rect class="rd-token rd-s3" x="2" y="34" width="12" height="12" rx="2" style="--rd-token-delay:-0.80s"/><rect class="rd-token rd-s3" x="18" y="34" width="12" height="12" rx="2" style="--rd-token-delay:-0.88s"/><rect class="rd-token rd-s3" x="34" y="34" width="12" height="12" rx="2" style="--rd-token-delay:-0.96s"/><rect class="rd-token rd-s3" x="50" y="34" width="12" height="12" rx="2" style="--rd-token-delay:-1.04s"/><rect class="rd-token rd-s3" x="66" y="34" width="12" height="12" rx="2" style="--rd-token-delay:-1.12s"/><rect class="rd-token rd-s3" x="2" y="50" width="12" height="12" rx="2" style="--rd-token-delay:-1.20s"/><rect class="rd-token rd-s3" x="18" y="50" width="12" height="12" rx="2" style="--rd-token-delay:-1.28s"/><rect class="rd-token rd-s3" x="34" y="50" width="12" height="12" rx="2" style="--rd-token-delay:-1.36s"/><rect class="rd-token rd-s3" x="50" y="50" width="12" height="12" rx="2" style="--rd-token-delay:-1.44s"/><rect class="rd-token rd-s3" x="66" y="50" width="12" height="12" rx="2" style="--rd-token-delay:-1.52s"/><rect class="rd-token rd-s3" x="2" y="66" width="12" height="12" rx="2" style="--rd-token-delay:-1.60s"/><rect class="rd-token rd-s3" x="18" y="66" width="12" height="12" rx="2" style="--rd-token-delay:-1.68s"/><rect class="rd-token rd-s3" x="34" y="66" width="12" height="12" rx="2" style="--rd-token-delay:-1.76s"/><rect class="rd-token rd-s3" x="50" y="66" width="12" height="12" rx="2" style="--rd-token-delay:-1.84s"/><rect class="rd-token rd-s3" x="66" y="66" width="12" height="12" rx="2" style="--rd-token-delay:-1.92s"/></g></svg><div><span class="scale-name">S3<small>5 &times; 5</small></span><h3>Texture &amp; fine details</h3></div></div>
-            <p class="scale-effect">Fine detail degrades; action also changes.</p>
-            <div class="scale-records-heading">Noise at <b>S3</b><span>Predictions</span></div>
-            <div class="scale-record-grid">
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s3-0.webp" width="800" height="820" alt="Recorded prediction with 0% noise at Scale 3; other scales clean"><figcaption><b>0%</b><span>Own baseline</span></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s3-1.webp" width="800" height="820" alt="Recorded prediction with 33% noise at Scale 3; other scales clean"><figcaption><b>33%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s3-2.webp" width="800" height="820" alt="Recorded prediction with 66% noise at Scale 3; other scales clean"><figcaption><b>66%</b></figcaption></figure>
-              <figure class="scale-record"><img src="/page/midivla/assets/f1-s3-3.webp" width="800" height="820" alt="Recorded prediction with 99% noise at Scale 3; other scales clean"><figcaption><b>99%</b></figcaption></figure>
-            </div>
-          </article>
-            </div>
-            <p class="perturbation-protocol"><b>The test</b> Perturb one scale before VQ; keep the other two clean.</p>
+            <p class="f1-protocol">We train the model to reconstruct After, then add noise to one scale before quantization. The other two stay clean.</p>
+            <p class="finding-caption" id="finding-one-caption"><b>The reach is most sensitive to S2.</b> Perturbing S1 or S3 also changes the movement.</p>
           </div>
-          <div class="scale-evidence-takeaway"><strong>Different scales specialize, but action is not isolated.</strong><span>Observed perturbation effects, not exclusive factors.</span></div>
+          <div class="f1-plate" role="group" aria-labelledby="f1-prediction-heading">
+            <header class="f1-plate-heading"><h3 id="f1-prediction-heading">Predicted After</h3><p>One recorded video pair</p></header>
+            <div class="f1-predictions">
+              <div class="f1-axis" aria-hidden="true"><span class="f1-axis-title">Test scale</span><span><b>0%</b>Noise</span><span><b>99%</b>Noise</span></div>
+              <div class="f1-prediction" data-scale="1" role="group" aria-labelledby="f1-scale-1">
+                <h4 id="f1-scale-1"><i class="f1-token-grid" aria-hidden="true"></i><b>S1</b><small>Coarse</small></h4>
+                <figure class="f1-image"><img src="/page/midivla/assets/f1-s1-0.webp" width="838" height="820" alt="S1 baseline prediction. The hand extends over the rim."><figcaption>0% noise</figcaption></figure>
+                <figure class="f1-image"><img src="/page/midivla/assets/f1-s1-3.webp" width="838" height="820" alt="With noise on S1, the hand sits lower across the distorted basket rim."><figcaption>99% noise</figcaption></figure>
+                <p>The hand shifts lower.</p>
+              </div>
+              <div class="f1-prediction" data-scale="2" role="group" aria-labelledby="f1-scale-2">
+                <h4 id="f1-scale-2"><i class="f1-token-grid" aria-hidden="true"></i><b>S2</b><small>Middle</small></h4>
+                <figure class="f1-image"><span class="f1-aperture"><img src="/page/midivla/assets/f1-s2-0.webp" width="823" height="810" alt="S2 baseline prediction. The hand covers the basket opening."></span><figcaption>0% noise</figcaption></figure>
+                <figure class="f1-image"><span class="f1-aperture"><img src="/page/midivla/assets/f1-s2-3.webp" width="823" height="810" alt="With noise on S2, the opening is visible and the reaching hand is absent."></span><figcaption>99% noise</figcaption></figure>
+                <p>The reach disappears.</p>
+              </div>
+              <div class="f1-prediction" data-scale="3" role="group" aria-labelledby="f1-scale-3">
+                <h4 id="f1-scale-3"><i class="f1-token-grid" aria-hidden="true"></i><b>S3</b><small>Fine</small></h4>
+                <figure class="f1-image"><img src="/page/midivla/assets/f1-s3-0.webp" width="838" height="820" alt="S3 baseline prediction. The hand reaches across the basket."><figcaption>0% noise</figcaption></figure>
+                <figure class="f1-image"><img src="/page/midivla/assets/f1-s3-3.webp" width="838" height="820" alt="With noise on S3, the rim blurs and part of the hand remains visible."><figcaption>99% noise</figcaption></figure>
+                <p>The hand remains as the rim blurs.</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="finding-caption" id="finding-one-caption">We train this model only to reconstruct the After frame. Adding noise to S2 pulls the prediction furthest back toward Before, so the model relies most on S2 to reproduce the movement. Perturbing S1 or S3 also changes the predicted movement, showing that all three scales carry action cues.</p>
-        <div class="evidence-footer"><p>Single recording &middot; 4 recorded stages &middot; No image interpolation</p><div class="pipeline-links"><button class="paper-link" type="button" data-open-evidence="f1-evidence-dialog">12 recorded predictions</button><button class="paper-link" type="button" data-figure="noise" data-title="Finding 1 - Original pixel disruption evidence">Paper figure</button></div></div>
-        <p class="sr-only" id="finding-one-description">The reconstruction-only multi-scale baseline is tested before adding degeneration. Twelve actual predictions show noise before quantization at one scale while the other two remain clean, at 0%, 33%, 66% and 99%. Each scale keeps its own zero-noise baseline. S1 perturbation mainly affects coarse structure, S2 is most sensitive to action, and S3 mainly affects texture and fine details. S1 and S3 also affect action: specialization does not imply exclusive disentanglement. This baseline is not the final MiDiVLA action and context assignment.</p>
+        <div class="f1-reading"><div class="pipeline-links"><button class="paper-link" type="button" data-open-evidence="f1-evidence-dialog">Compare all 4 noise levels</button><button class="paper-link" type="button" data-figure="noise" data-title="Finding 1 - Original pixel disruption evidence">Paper figure</button></div></div>
+        <p class="sr-only" id="finding-one-description">The observed video shows the hand moving a toy to the basket. Each column pairs that scale’s own baseline with its 99% noise prediction. Look at the hand at the basket opening. The complete record includes 0%, 33%, 66% and 99% noise for every scale.</p>
       </div>
       <dialog class="evidence-dialog" id="f1-evidence-dialog" aria-labelledby="f1-evidence-title"><div class="dialog-header"><h2 id="f1-evidence-title">Finding 1 / Recorded predictions</h2><button class="icon-button" type="button" data-close-evidence aria-label="Close Finding 1 records" title="Close Finding 1 records"><img class="icon" src="/page/midivla/assets/icons/x.svg" width="18" height="18" alt=""></button></div>
       <div class="chapter-visual experiment-frame static-finding" id="f1-viewer" data-diagram="finding-one">
@@ -471,7 +467,7 @@
         <div class="evidence-footer"><p><strong>S2 changes most, but S1 and S3 also affect the action.</strong><span>Single recording &middot; 12 predictions &middot; 4 recorded stages</span></p><button class="paper-link" type="button" data-figure="noise" data-title="Finding 1 - Original pixel disruption evidence"><img class="icon" src="/page/midivla/assets/icons/maximize-2.svg" width="18" height="18" alt="">Paper pixel evidence</button></div>
       </div></dialog>
     </div>
-    <div class="chapter-turn" data-next="finding-two"><p><span class="turn-observation">S2 is the most sensitive scale in the reconstruction-only model.</span><strong>Would S2 also make the best action bottleneck?</strong><span class="turn-test">Finding 2 &middot; We train three models, placing the same constraint on S1, S2 or S3.</span></p><a href="#finding-two" aria-label="Continue to Finding 2">&darr;</a></div>
+    <div class="chapter-turn" data-next="finding-two"><p><strong>Would S2 also make the best action bottleneck?</strong><span class="turn-test">Finding 2 &middot; We constrain a different scale in each model, then test whether the other two scales still carry motion.</span></p><a href="#finding-two" aria-label="Continue to Finding 2">&darr;</a></div>
   </div>
 </section>
 <section class="story-chapter evidence-chapter ambient-chapter" id="finding-two" data-chapter="finding-two">
@@ -480,7 +476,7 @@
     <p class="chapter-question">Where should we constrain action?</p>
     <div class="chapter-layout single-scene">
       <div class="chapter-visual ambient-figure" data-diagram="finding-two">
-        <div id="f2-live" data-ambient-diagram="finding-two" data-focus="trained" role="group" aria-label="Training constraint and test perturbation for three models" aria-describedby="degeneration-description">
+        <div id="f2-live" data-ambient-diagram="finding-two" data-focus="example" data-percent="100" role="group" aria-label="Training constraint and test perturbation for three models" aria-describedby="degeneration-description">
           <div class="f2-setup">
             <div class="f2-targets"><h3>Training targets</h3>
               <figure><img src="/page/midivla/assets/ssv2-blue-cup-sweep/target.png" width="256" height="256" alt="Observed After frame"><figcaption><small>All scales clean</small><strong>Target <i>→</i> After</strong></figcaption></figure>
@@ -490,12 +486,13 @@
               <button type="button" class="icon-button f2-motion" data-f2-play aria-label="Pause animation" title="Pause animation"><img src="/page/midivla/assets/icons/pause.svg" width="16" height="16" alt=""></button>
             </div>
           </div>
-          <div class="f2-scroll" role="region" tabindex="0" aria-label="Model and perturbation matrix">
+          <p class="f2-reading-cue" id="f2-reading-cue">Follow the S2 model row to Noise on S1. The predicted cup stands upright, as it does in Before.</p>
+          <div class="f2-scroll" role="region" tabindex="0" aria-label="Model and perturbation matrix" aria-describedby="f2-reading-cue">
             <table class="f2-evidence-table">
               <caption class="sr-only">Rows are independently trained models. Each column adds test noise to just one scale before quantization. Each image is a recorded prediction at the selected noise strength. The final column summarizes the paper’s evaluation across clips.</caption>
               <colgroup><col class="f2-row-col"></colgroup><colgroup span="3"></colgroup><colgroup><col class="f2-note-col"></colgroup>
               <thead><tr><th scope="col" rowspan="2">Training constraint<small>One model per row</small></th><th scope="colgroup" colspan="3">Test perturbation <small>One scale at a time</small></th><th scope="col" rowspan="2">Paper finding<small>Across evaluation clips</small></th></tr>
-                <tr><th scope="col">Noise on S1</th><th scope="col">Noise on S2</th><th scope="col">Noise on S3</th></tr>
+                <tr><th scope="col" id="f2-test-s1">Noise on S1</th><th scope="col">Noise on S2</th><th scope="col">Noise on S3</th></tr>
               </thead>
               <tbody>
               <tr data-training-scale="1">
@@ -503,11 +500,11 @@
                 <td data-relationship="trained"><div class="f2-result"><img data-f2-live-record="1:1" src="/page/midivla/assets/ssv2-blue-cup-sweep/frames/layer0-100.png" width="256" height="256" alt="Model g1, constraint on S1, test noise on S1 at 100%"><span>Trained scale</span></div></td>
                 <td data-relationship="later"><div class="f2-result"><img data-f2-live-record="1:2" src="/page/midivla/assets/ssv2-blue-cup-sweep/frames/layer1-100.png" width="256" height="256" alt="Model g1, constraint on S1, test noise on S2 at 100%"><span>Later scale</span></div></td>
                 <td data-relationship="later"><div class="f2-result"><img data-f2-live-record="1:3" src="/page/midivla/assets/ssv2-blue-cup-sweep/frames/layer2-100.png" width="256" height="256" alt="Model g1, constraint on S1, test noise on S3 at 100%"><span>Later scale</span></div></td>
-                <td class="f2-inference"><strong>No earlier scale</strong><span>Noise on S2 or S3 produces less regression toward Before.</span></td>
+                <td class="f2-inference"><strong>Motion depends most on S1</strong><span>Noise on S2 or S3 moves the prediction less toward Before.</span></td>
               </tr>
               <tr data-training-scale="2">
-                <th scope="row"><small>Model g2</small><strong>Constraint on S2</strong><span class="f2-order" aria-hidden="true"><span>S1</span><i>→</i><b>S2</b><i>→</i><span>S3</span></span></th>
-                <td data-relationship="earlier"><div class="f2-result"><img data-f2-live-record="2:1" src="/page/midivla/assets/ssv2-blue-cup-sweep-layer1-35000/frames/layer0-100.png" width="256" height="256" alt="Model g2, constraint on S2, test noise on S1 at 100%"><span>Earlier scale</span></div></td>
+                <th scope="row" id="f2-train-s2"><small>Model g2</small><strong>Constraint on S2</strong><span class="f2-order" aria-hidden="true"><span>S1</span><i>→</i><b>S2</b><i>→</i><span>S3</span></span></th>
+                <td data-relationship="earlier" headers="f2-train-s2 f2-test-s1"><div class="f2-result"><img data-f2-live-record="2:1" src="/page/midivla/assets/ssv2-blue-cup-sweep-layer1-35000/frames/layer0-100.png" width="256" height="256" alt="Model g2, constraint on S2, test noise on S1 at 100%"><span>Earlier scale</span></div></td>
                 <td data-relationship="trained"><div class="f2-result"><img data-f2-live-record="2:2" src="/page/midivla/assets/ssv2-blue-cup-sweep-layer1-35000/frames/layer1-100.png" width="256" height="256" alt="Model g2, constraint on S2, test noise on S2 at 100%"><span>Trained scale</span></div></td>
                 <td data-relationship="later"><div class="f2-result"><img data-f2-live-record="2:3" src="/page/midivla/assets/ssv2-blue-cup-sweep-layer1-35000/frames/layer2-100.png" width="256" height="256" alt="Model g2, constraint on S2, test noise on S3 at 100%"><span>Later scale</span></div></td>
                 <td class="f2-inference"><strong>S1 still matters</strong><span>Testing S1 also changes the action.</span></td>
@@ -522,7 +519,7 @@
               </tbody>
             </table>
           </div>
-          <p class="finding-caption" id="finding-two-caption">We train each model to recover Before when we perturb its chosen scale, which explains the diagonal. The orange cells test earlier scales. Across evaluation clips, perturbing those scales still pulls predictions toward Before in models constrained at S2 or S3. We choose S1 because it comes first in the residual chain and, once S1 is constrained, perturbing the two finer scales has a weaker effect on the predicted motion.</p>
+          <p class="finding-caption" id="finding-two-caption">On the diagonal, returning to Before is the response taught during training. The other columns reveal where else motion survives. Across evaluation clips, corrupting S1 still pulls predictions toward Before in the S2-constrained model. Both earlier scales show this effect when S3 is constrained. With the constraint on S1, perturbing either finer scale has a weaker effect.</p>
           <div class="f2-source"><span>Predictions from one video pair · 3 models × 3 test scales × 21 noise levels</span><div class="pipeline-links"><button class="paper-link" type="button" data-open-evidence="f2-evidence-dialog">Explore the predictions</button><button class="paper-link" type="button" data-figure="scalenoise" data-title="Finding 2 - Aggregate paper curves, distinct from the single recording">Paper statistics</button></div></div>
           <p class="sr-only" id="degeneration-description">The training constraint sets Before as the target when noise is added to the chosen scale. Within each model, the clean and perturbed training branches share encoder and decoder weights. At test time each frozen model is tested at all three scales. Dashed frames mark the scale constrained during training. Orange frames mark tests of an earlier scale. Across the sweep, the S2- and S3-constrained models still respond to earlier scales. The S1-constrained model has no earlier scale and shows weaker responses to the finer scales. We use S1 as the action bottleneck.</p>
         </div>
@@ -559,11 +556,107 @@
         <div class="evidence-footer"><div class="matrix-evidence-key"><span><i></i>Training-constrained scale</span><span><i></i>Earlier-scale test</span></div><button class="paper-link" type="button" data-figure="scalenoise" data-title="Finding 2 - Aggregate paper curves, distinct from the single recording"><img class="icon" src="/page/midivla/assets/icons/maximize-2.svg" width="18" height="18" alt="">Paper statistics</button><p class="evidence-source">Single recording &middot; 3 models &times; 3 test scales &times; 21 strengths = 189 results. Aggregate paper curves are separate.</p></div>
       </div></dialog>
     </div>
-    <div class="chapter-turn" id="bottleneck"><p><strong>So, we use the first scale as the action representation.</strong><small><b>S1: action (9 tokens)</b><span>S2 + S3: context</span><span>No earlier latent scale can bypass S1.</span></small></p><a href="#temporal-composition" aria-label="Continue to the MiDiVLA baseline and temporal composition">&darr;</a></div>
+    <div class="chapter-turn" id="bottleneck" role="region" aria-labelledby="placement-title">
+      <h3 id="placement-title">Why put the action bottleneck first?</h3>
+      <p class="residual-intro">The encoder works from coarse to fine. It subtracts each scale’s estimate and passes the unexplained part of the transition, the residual, to the next grid.</p>
+      <ol class="residual-path" aria-label="Order of residual quantization">
+        <li><i class="residual-grid" aria-hidden="true"></i><span><b>S1 <small>3 × 3</small></b>First estimate of the whole transition</span></li>
+        <li><i class="residual-grid" aria-hidden="true"></i><span><b>S2 <small>4 × 4</small></b>What S1 leaves unexplained</span></li>
+        <li><i class="residual-grid" aria-hidden="true"></i><span><b>S3 <small>5 × 5</small></b>What S1 and S2 leave unexplained</span></li>
+      </ol>
+      <dl class="placement-comparison">
+        <div><dt>Constrain S2 or S3</dt><dd>S1 can encode motion before S2 receives its residual. A constraint on S2 leaves that earlier route open. At S3, both S1 and S2 can retain motion.</dd></div>
+        <div><dt>Constrain S1</dt><dd>There is no earlier scale. With S1 corrupted and S2 and S3 clean, the training target is still Before. If the decoder used the finer scales to reproduce the motion, it would miss that target.</dd></div>
+      </dl>
+      <div class="placement-choice"><p><b>So, we use the first scale as the action representation.</b> Its nine token positions leave little room for fine texture. The finer grids can supply those details for reconstruction, while the nine S1 indices serve as labels for VLA pretraining.</p><a href="#cross-scene-swap">See what transfers <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </div>
+</section>
+<section class="transfer-story" id="cross-scene-swap" aria-labelledby="transfer-title">
+  <div class="wrap">
+    <svg width="0" height="0" class="swap-glyphs" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="swap-arrowhead" viewBox="0 0 12 12" markerWidth="11" markerHeight="11" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M1 1.2 11 6 1 10.8 3.6 6z" fill="#ad4d19"/>
+        </marker>
+        <g id="swap-grid-token">
+          <rect x="-8.5" y="-8.5" width="17" height="17" rx="3.5" fill="#fff9ed" stroke="#b8531d" stroke-width="1"/>
+          <path d="M-5.5-5.5h3v3h-3z M-1.5-5.5h3v3h-3z M2.5-5.5h3v3h-3z M-5.5-1.5h3v3h-3z M-1.5-1.5h3v3h-3z M2.5-1.5h3v3h-3z M-5.5 2.5h3v3h-3z M-1.5 2.5h3v3h-3z M2.5 2.5h3v3h-3z" fill="#c55d24"/>
+        </g>
+        <path id="swap-incoming-rail" d="M5 26H9Q18 26 18 17V4"/>
+      </defs>
+    </svg>
+    <header class="transfer-heading">
+      <div><p class="transfer-label">Cross-scene action transfer</p><h2 id="transfer-title">Can one scene borrow<br>another’s <em>motion?</em></h2></div>
+      <p>Exchange the two scenes’ <strong>S1 action embeddings</strong>. Each prediction keeps its own Before frame and its S2 and S3 visual context.</p>
+    </header>
+    <figure class="transfer-plate" aria-label="Cross-scene exchange between yellow mat and green mat">
+      <div class="swap-column-headings" aria-hidden="true">
+        <span>Recipient scene</span><span>Observed transition</span><span>Original prediction</span><span class="swap-scale">Exchange S1</span><span>Swapped prediction</span>
+      </div>
+      <div class="swap-lanes">
+        <div class="swap-lane" data-scene="a" role="group" aria-labelledby="scene-1-a">
+          <h4 id="scene-1-a">Yellow mat</h4>
+          <div class="swap-references"><figure><img src="/page/midivla/assets/swap-pair1-a-before.webp" width="256" height="254" loading="lazy" alt="Gripper above a yellow mat, left of the metal bowl."><figcaption>Before</figcaption></figure><figure><img src="/page/midivla/assets/swap-pair1-a-after.webp" width="256" height="254" loading="lazy" alt="Gripper reaches the bowl."><figcaption>After</figcaption></figure></div>
+          <figure class="swap-prediction own"><img src="/page/midivla/assets/swap-pair1-a-own.webp" width="256" height="254" loading="lazy" alt="Predicted gripper at the bowl."><figcaption><span class="mobile-prediction-label">Original prediction</span>S1 from yellow mat</figcaption></figure>
+          <figure class="swap-prediction exchanged"><img src="/page/midivla/assets/swap-pair1-a-swapped.webp" width="256" height="254" loading="lazy" alt="Predicted gripper over the yellow mat."><figcaption><svg class="swap-incoming" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><use href="#swap-incoming-rail" class="swap-rail" marker-end="url(#swap-arrowhead)"/><g class="swap-incoming-packet" style="offset-path:url(#swap-incoming-rail)"><use href="#swap-grid-token" transform="scale(.62)"/></g></svg><span class="mobile-prediction-label">Swapped prediction</span>S1 from green mat</figcaption></figure>
+        </div>
+        <div class="swap-lane" data-scene="b" role="group" aria-labelledby="scene-1-b">
+          <h4 id="scene-1-b">Green mat</h4>
+          <div class="swap-references"><figure><img src="/page/midivla/assets/swap-pair1-b-before.webp" width="256" height="254" loading="lazy" alt="Raised gripper near a metal bowl on a green mat."><figcaption>Before</figcaption></figure><figure><img src="/page/midivla/assets/swap-pair1-b-after.webp" width="256" height="254" loading="lazy" alt="Gripper lowers beside the bowl."><figcaption>After</figcaption></figure></div>
+          <figure class="swap-prediction own"><img src="/page/midivla/assets/swap-pair1-b-own.webp" width="256" height="254" loading="lazy" alt="Predicted gripper beside the bowl."><figcaption><span class="mobile-prediction-label">Original prediction</span>S1 from green mat</figcaption></figure>
+          <figure class="swap-prediction exchanged"><img src="/page/midivla/assets/swap-pair1-b-swapped.webp" width="256" height="254" loading="lazy" alt="Predicted gripper farther left, away from the bowl."><figcaption><svg class="swap-incoming" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><use href="#swap-incoming-rail" class="swap-rail" marker-end="url(#swap-arrowhead)"/><g class="swap-incoming-packet" style="offset-path:url(#swap-incoming-rail)"><use href="#swap-grid-token" transform="scale(.62)"/></g></svg><span class="mobile-prediction-label">Swapped prediction</span>S1 from yellow mat</figcaption></figure>
+        </div>
+        <svg class="swap-routes" viewBox="0 0 144 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="swap-1-down" data-direction="down" d="M10 115H20C52 115 92 370 124 370H140"/>
+            <path id="swap-1-up" data-direction="up" d="M10 370H20C52 370 92 115 124 115H140"/>
+          </defs>
+          <use href="#swap-1-up" class="swap-rail return" marker-end="url(#swap-arrowhead)"/>
+          <use href="#swap-1-down" class="swap-rail crossing"/>
+          <use href="#swap-1-down" class="swap-rail" marker-end="url(#swap-arrowhead)"/>
+          <g class="swap-packet" style="offset-path:url(#swap-1-down)"><use href="#swap-grid-token"/></g>
+          <g class="swap-packet return" style="offset-path:url(#swap-1-up)"><use href="#swap-grid-token"/></g>
+        </svg>
+      </div>
+      <figcaption class="swap-observation">On the yellow mat, the gripper reaches the bowl with its own S1. With S1 from the green mat, it stays over the mat.</figcaption>
+    </figure>
+    <figure class="transfer-plate" aria-label="Cross-scene exchange between wooden counter and kitchen sink">
+      <div class="swap-column-headings" aria-hidden="true">
+        <span>Recipient scene</span><span>Observed transition</span><span>Original prediction</span><span class="swap-scale">Exchange S1</span><span>Swapped prediction</span>
+      </div>
+      <div class="swap-lanes">
+        <div class="swap-lane" data-scene="a" role="group" aria-labelledby="scene-2-a">
+          <h4 id="scene-2-a">Wooden counter</h4>
+          <div class="swap-references"><figure><img src="/page/midivla/assets/swap-pair2-a-before.webp" width="256" height="254" loading="lazy" alt="Gripper raised above a wooden counter with a bowl and a yellow object."><figcaption>Before</figcaption></figure><figure><img src="/page/midivla/assets/swap-pair2-a-after.webp" width="256" height="254" loading="lazy" alt="Gripper lowered near the bowl."><figcaption>After</figcaption></figure></div>
+          <figure class="swap-prediction own"><img src="/page/midivla/assets/swap-pair2-a-own.webp" width="256" height="254" loading="lazy" alt="Predicted gripper near the metal bowl."><figcaption><span class="mobile-prediction-label">Original prediction</span>S1 from wooden counter</figcaption></figure>
+          <figure class="swap-prediction exchanged"><img src="/page/midivla/assets/swap-pair2-a-swapped.webp" width="256" height="254" loading="lazy" alt="Predicted gripper lower in the frame beside the yellow object."><figcaption><svg class="swap-incoming" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><use href="#swap-incoming-rail" class="swap-rail" marker-end="url(#swap-arrowhead)"/><g class="swap-incoming-packet" style="offset-path:url(#swap-incoming-rail)"><use href="#swap-grid-token" transform="scale(.62)"/></g></svg><span class="mobile-prediction-label">Swapped prediction</span>S1 from kitchen sink</figcaption></figure>
+        </div>
+        <div class="swap-lane" data-scene="b" role="group" aria-labelledby="scene-2-b">
+          <h4 id="scene-2-b">Kitchen sink</h4>
+          <div class="swap-references"><figure><img src="/page/midivla/assets/swap-pair2-b-before.webp" width="256" height="254" loading="lazy" alt="Gripper above a sink with a green sponge."><figcaption>Before</figcaption></figure><figure><img src="/page/midivla/assets/swap-pair2-b-after.webp" width="256" height="254" loading="lazy" alt="Gripper lowered into the sink."><figcaption>After</figcaption></figure></div>
+          <figure class="swap-prediction own"><img src="/page/midivla/assets/swap-pair2-b-own.webp" width="256" height="254" loading="lazy" alt="Predicted gripper in the sink."><figcaption><span class="mobile-prediction-label">Original prediction</span>S1 from kitchen sink</figcaption></figure>
+          <figure class="swap-prediction exchanged"><img src="/page/midivla/assets/swap-pair2-b-swapped.webp" width="256" height="254" loading="lazy" alt="Swapped prediction with a changed gripper pose over the same sink."><figcaption><svg class="swap-incoming" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><use href="#swap-incoming-rail" class="swap-rail" marker-end="url(#swap-arrowhead)"/><g class="swap-incoming-packet" style="offset-path:url(#swap-incoming-rail)"><use href="#swap-grid-token" transform="scale(.62)"/></g></svg><span class="mobile-prediction-label">Swapped prediction</span>S1 from wooden counter</figcaption></figure>
+        </div>
+        <svg class="swap-routes" viewBox="0 0 144 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="swap-2-down" data-direction="down" d="M10 115H20C52 115 92 370 124 370H140"/>
+            <path id="swap-2-up" data-direction="up" d="M10 370H20C52 370 92 115 124 115H140"/>
+          </defs>
+          <use href="#swap-2-up" class="swap-rail return" marker-end="url(#swap-arrowhead)"/>
+          <use href="#swap-2-down" class="swap-rail crossing"/>
+          <use href="#swap-2-down" class="swap-rail" marker-end="url(#swap-arrowhead)"/>
+          <g class="swap-packet" style="offset-path:url(#swap-2-down)"><use href="#swap-grid-token"/></g>
+          <g class="swap-packet return" style="offset-path:url(#swap-2-up)"><use href="#swap-grid-token"/></g>
+        </svg>
+      </div>
+      <figcaption class="swap-observation">With S1 from the sink scene, the predicted gripper on the wooden counter moves closer to the yellow object. The counter and bowl are still visible.</figcaption>
+    </figure>
+    <div class="transfer-footer"><button type="button" class="paper-link" data-figure="latent_swap" data-title="Cross-scene S1 transfer — original paper figure" aria-haspopup="dialog" aria-controls="figure-dialog">View original paper figure</button><a href="#temporal-composition">How we train these tokens <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 <section class="story-chapter evidence-chapter ambient-chapter" id="temporal-composition" data-chapter="composition">
-  <div class="wrap"><span id="method" aria-hidden="true"></span><header class="sheet-heading"><span class="chapter-number">METHOD</span><h2>What does the first-scale bottleneck give us?</h2></header>
+  <div class="wrap"><span id="method" aria-hidden="true"></span><header class="sheet-heading"><span class="chapter-number">Temporal composition</span><h2>What does the first-scale bottleneck give us?</h2></header>
   <div class="chapter-layout single-scene"><div class="chapter-visual pipeline-sheet" data-diagram="composition">
     <video id="temporal-film" class="ambient-film temporal-player" data-ambient-scene data-video-controls="minimal" loop muted playsinline preload="metadata" tabindex="0" poster="/page/midivla/videos/keyframes/temporal-pipeline.png?v=20261130-action-pairs" aria-label="Three training branches, with pair-labeled first-scale action embeddings entering the temporal sum" aria-describedby="temporal-description"><source src="/page/midivla/videos/temporal-pipeline.mp4?v=20261130-action-pairs" type="video/mp4"></video>
     <div class="evidence-footer">
@@ -571,7 +664,7 @@
       <div class="pipeline-links"><button class="paper-link" type="button" data-figure="framework" data-title="MiDiVLA - Original paper pipeline">Paper pipeline</button><button class="paper-link" type="button" data-figure="thirdbanch" data-title="Temporal composition - Original paper examples">Paper examples</button></div>
     </div>
     <p class="sr-only" id="temporal-description">Finding 2 motivates a first-scale action bottleneck. The two baseline branches use dynamics reconstruction loss L_dynam, including codebook and commitment terms, and degeneration loss L_degen. Clean features reconstruct B from A. Perturbing S1 before VQ targets A, with detached codebook embeddings in the degeneration branch. Both losses stay visible when the temporal composition branch unfolds. Lowercase a denotes a continuous S1 action embedding. Its subscript names the ordered pair of frames. The first pair, A to B, contributes a<sub>AB</sub>. The second pair, B to C, contributes a<sub>BC</sub>. The two arrows meet at the plus sign. The sum uses continuous embeddings after lookup and refinement, not discrete token identifiers. No second-pair context input. The decoder receives A, the summed action and the S2 and S3 context from A to B. L_comp compares predicted C with observed C.</p>
-  </div></div><div class="chapter-turn" data-next="vla-training"><p><span class="turn-observation">We have learned an action representation.</span><strong>How does it become robot supervision?</strong></p><a href="#vla-training" aria-label="Continue to VLA training">&darr;</a></div></div>
+  </div></div><div class="chapter-turn" data-next="vla-training"><a href="#vla-training">Continue to VLA training <span aria-hidden="true">↓</span></a></div></div>
 </section>
 <section class="story-chapter ambient-chapter" id="vla-training" data-chapter="vla">
   <div class="wrap"><header class="sheet-heading"><span class="chapter-number">VLA TRAINING</span><h2>How do these tokens train a VLA?</h2></header>
@@ -580,7 +673,7 @@
       <div class="evidence-footer"><p>From the paper training pipeline &middot; Original image crops &middot; Schematic tokens</p><div class="pipeline-links"><button class="paper-link" type="button" data-figure="finetune" data-title="MiDiVLA - Original VLA training pipeline">Paper training pipeline</button></div></div>
       <p class="sr-only" id="vla-training-description">The trained dynamics encoder annotates Internet video transitions with discrete first-scale indices as pseudo action labels; higher-scale context tokens are excluded. A frozen VQGAN visual tokenizer and the LWM-Chat-1M language backbone condition latent-action prediction on image and instruction tokens. The autoregressive loss supervises only action-token positions. For robot adaptation, the pretrained VLA is fine-tuned end-to-end on a small set of trajectories with ground-truth low-level actions. An executable action head is attached after the penultimate latent-action layer, and the latent-action head remains auxiliary supervision. At execution the policy uses the current image and instruction, with no future frame. Colored blocks are schematic, not measured code values.</p>
     </div></div>
-    <div class="chapter-turn" data-next="results"><p><span class="turn-observation">From video pseudo-labels to executable robot actions.</span><strong>Do they improve robot performance?</strong></p><a href="#results" aria-label="Continue to the existing results">&darr;</a></div>
+    <div class="chapter-turn" data-next="results"><a href="#results">See robot performance <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 </div>
@@ -619,8 +712,7 @@
 </section>
 <!-- MANUSCRIPT_TABLES_START -->
 <section class="paper-results wrap section" id="detailed-results">
-<div class="section-kicker">FULL RESULTS</div>
-<div class="section-heading"><h2>The results, in detail.</h2><p>From action representation quality<br class="desktop"> to downstream robot policies.</p></div>
+<div class="section-heading"><h2>Detailed results</h2></div>
 <div class="evidence-tabs" role="tablist" aria-label="Research result tables">
 <button role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="true" tabindex="0" data-evidence="policy">Policy learning</button>
 <button role="tab" id="tab-representation" aria-controls="panel-representation" aria-selected="false" tabindex="-1" data-evidence="representation">Latent actions</button>
@@ -635,7 +727,7 @@
 </table></div><p class="table-footnote">All values are percentages; higher is better. Bold indicates the best reported result within each pretraining group. &dagger; villa-X uses robot-state and ground-truth action supervision; MiDiVLA learns its dynamics from RGB observations.</p></article></div>
 <div id="panel-representation" role="tabpanel" aria-labelledby="tab-representation" tabindex="0" hidden><article class="paper-table-card" id="table-classification"><div class="paper-table-heading"><div><h3>Semantic discriminability</h3><p>LARY · Action classification accuracy (%) ↑</p></div><span class="table-count">8 rows</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Semantic discriminability table, scroll horizontally on small screens"><table class="paper-table"><caption class="sr-only">Semantic discriminability. LARY · Action classification accuracy (%) ↑</caption><thead><tr><th scope="col">Model</th><th scope="col">Paradigm</th><th scope="col">Params (M)</th><th scope="col">Average</th><th scope="col">Composite Human</th><th scope="col">Composite Robot</th></tr></thead><tbody><tr><th scope="row">LAPA</th><td>Embodied LAM</td><td>343.80</td><td>19.13</td><td>14.61</td><td>23.64</td></tr><tr><th scope="row">UniVLA</th><td>Embodied LAM</td><td>287.75</td><td>18.82</td><td>19.08</td><td>18.56</td></tr><tr><th scope="row">villa-X</th><td>Embodied LAM</td><td>238.71</td><td>23.85</td><td>17.80</td><td>29.90</td></tr><tr class="group-start"><th scope="row">LAPA-MAGVIT2</th><td>General LAM</td><td>116.40</td><td>44.62</td><td><span class="runner-up">59.70</span></td><td>29.53</td></tr><tr><th scope="row">LAPA-SigLIP2</th><td>General LAM</td><td>200.83</td><td>42.09</td><td>54.74</td><td>29.44</td></tr><tr><th scope="row">LAPA-DINOv2</th><td>General LAM</td><td>473.69</td><td>45.03</td><td>55.86</td><td><span class="runner-up">34.19</span></td></tr><tr><th scope="row">LAPA-DINOv3</th><td>General LAM</td><td>472.45</td><td><span class="runner-up">45.62</span></td><td><strong>64.19</strong></td><td>27.04</td></tr><tr class="ours-row group-start"><th scope="row"><strong>MiDiVLA (Ours)</strong></th><td>Embodied LAM</td><td>347.82</td><td><strong>51.08</strong></td><td>46.71</td><td><strong>55.45</strong></td></tr></tbody></table></div><p class="table-footnote">MiDiVLA is pretrained on EgoDex. Bold: best; underlined: second-best, following the manuscript.</p></article><article class="paper-table-card" id="table-regression"><div class="paper-table-heading"><div><h3>Physical actionability</h3><p>LARY · Regression MSE ↓</p></div><span class="table-count">8 rows</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Physical actionability table, scroll horizontally on small screens"><table class="paper-table"><caption class="sr-only">Physical actionability. LARY · Regression MSE ↓</caption><thead><tr><th scope="col">Model</th><th scope="col">Paradigm</th><th scope="col">Params (M)</th><th scope="col">Average</th><th scope="col">CALVIN</th><th scope="col">VLABench</th><th scope="col">RoboCOIN</th><th scope="col">AgiBotWorld-Beta</th></tr></thead><tbody><tr><th scope="row">LAPA</th><td>Embodied LAM</td><td>343.80</td><td>0.97</td><td>0.96</td><td>0.95</td><td>0.96</td><td>1.00</td></tr><tr><th scope="row">UniVLA</th><td>Embodied LAM</td><td>287.75</td><td>0.87</td><td>0.82</td><td>0.74</td><td>0.94</td><td>0.97</td></tr><tr><th scope="row">villa-X</th><td>Embodied LAM</td><td>238.71</td><td>0.87</td><td>0.86</td><td>0.72</td><td>0.94</td><td>0.97</td></tr><tr class="group-start"><th scope="row">LAPA-MAGVIT2</th><td>General LAM</td><td>116.40</td><td>0.65</td><td>0.59</td><td>0.36</td><td><span class="runner-up">0.80</span></td><td><strong>0.83</strong></td></tr><tr><th scope="row">LAPA-SigLIP2</th><td>General LAM</td><td>200.83</td><td>0.66</td><td>0.58</td><td>0.30</td><td>0.86</td><td>0.88</td></tr><tr><th scope="row">LAPA-DINOv2</th><td>General LAM</td><td>473.69</td><td>0.63</td><td>0.55</td><td><span class="runner-up">0.26</span></td><td>0.85</td><td>0.86</td></tr><tr><th scope="row">LAPA-DINOv3</th><td>General LAM</td><td>472.45</td><td><span class="runner-up">0.60</span></td><td><strong>0.50</strong></td><td><strong>0.25</strong></td><td>0.82</td><td><span class="runner-up">0.84</span></td></tr><tr class="ours-row group-start"><th scope="row"><strong>MiDiVLA (Ours)</strong></th><td>Embodied LAM</td><td>347.82</td><td><strong>0.58</strong></td><td><span class="runner-up">0.54</span></td><td>0.32</td><td><strong>0.59</strong></td><td>0.86</td></tr></tbody></table></div><p class="table-footnote">MiDiVLA is pretrained on EgoDex. Bold: best; underlined: second-best, following the manuscript.</p></article><article class="paper-table-card" id="table-temporal"><div class="paper-table-heading"><div><h3>Temporal stride robustness</h3><p>VLABench split of LARY · Regression MSE ↓</p></div><span class="table-count">4 rows</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Temporal stride robustness table, scroll horizontally on small screens"><table class="paper-table"><caption class="sr-only">Temporal stride robustness. VLABench split of LARY · Regression MSE ↓</caption><thead><tr><th scope="col">Model</th><th scope="col">Stride 5</th><th scope="col">Stride 15</th><th scope="col">Stride 30</th><th scope="col">Average</th></tr></thead><tbody><tr><th scope="row">LAPA</th><td>0.95</td><td>0.87</td><td>0.77</td><td>0.86</td></tr><tr><th scope="row">UniVLA</th><td>0.74</td><td><span class="runner-up">0.68</span></td><td>0.69</td><td>0.70</td></tr><tr><th scope="row">villa-X</th><td><span class="runner-up">0.72</span></td><td>0.70</td><td><span class="runner-up">0.66</span></td><td><span class="runner-up">0.69</span></td></tr><tr class="ours-row"><th scope="row"><strong>MiDiVLA (Ours)</strong></th><td><strong>0.32</strong></td><td><strong>0.32</strong></td><td><strong>0.39</strong></td><td><strong>0.34</strong></td></tr></tbody></table></div><p class="table-footnote">Strides are measured in frames. Bold: best; underlined: second-best.</p></article></div></section>
 <!-- MANUSCRIPT_TABLES_END -->
-<section class="citation wrap section" id="citation"><div class="section-heading"><div><div class="section-kicker">REFERENCE</div><h2>Citation</h2></div><button class="small-button" id="copy-citation">Copy BibTeX <span>⧉</span></button></div><pre><code id="bibtex">@misc{zhao_midivla,
+<section class="citation wrap section" id="citation"><div class="section-heading"><div><h2>Citation</h2></div><button class="small-button" id="copy-citation">Copy BibTeX <span>⧉</span></button></div><pre><code id="bibtex">@misc{zhao_midivla,
   title  = {MiDiVLA: Pretraining Vision-Language-Action Models with
             Multi-Scale Decoupled Latent Actions from Internet Videos},
   author = {Zhao, Weiyu and Xie, Haozhe and Yang, Shuo and Zhao, Sizhe

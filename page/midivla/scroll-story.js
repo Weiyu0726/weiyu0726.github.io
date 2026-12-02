@@ -98,6 +98,18 @@
     return height <= viewport - top - 16;
   }
 
+  function findingTwoReadingCue(focus, percent) {
+    if (Number(percent) === 0) return 'At 0% noise, all three columns show each model’s unperturbed prediction.';
+    switch (focus) {
+      case 'trained': return 'Compare the dashed diagonal with Before, the training target when each model’s constrained scale is corrupted.';
+      case 'earlier': return 'In the S2 and S3 model rows, compare the earlier-scale tests with Before.';
+      case 'choice': return 'Read across the S1 model row and compare its response to noise on each finer scale.';
+      default: return Number(percent) === 100
+        ? 'Follow the S2 model row to Noise on S1. The predicted cup stands upright, as it does in Before.'
+        : 'Follow the S2 model row to Noise on S1 and compare that prediction with Before.';
+    }
+  }
+
   function findingTwoGuide(step) {
     var guides = {
       trained: {
@@ -461,6 +473,48 @@
     };
   }
 
+  function mountSwapRoutes(document, window) {
+    var plates = Array.from(document.querySelectorAll('.swap-lanes'));
+    if (!plates.length) return;
+
+    // Use the actual image centers; captions and gutters resize independently.
+    function align(lanes) {
+      var svg = lanes.querySelector('.swap-routes');
+      var bounds = svg.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      var centers = Array.from(lanes.querySelectorAll('.own img'), function (image) {
+        var box = image.getBoundingClientRect();
+        return Math.round(box.top - bounds.top + box.height / 2);
+      });
+      var width = Math.round(bounds.width);
+      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + Math.round(bounds.height));
+      svg.querySelectorAll('[data-direction]').forEach(function (rail) {
+        var down = rail.dataset.direction === 'down';
+        var start = centers[down ? 0 : 1], end = centers[down ? 1 : 0];
+        rail.setAttribute('d', 'M10 ' + start + ' H20 C' + Math.round(width * .39) + ' ' + start +
+          ' ' + Math.round(width * .61) + ' ' + end + ' ' + (width - 21) + ' ' + end + ' H' + (width - 4));
+      });
+    }
+    if (window.ResizeObserver) {
+      var sizeObserver = new window.ResizeObserver(function (entries) {
+        entries.forEach(function (entry) { align(entry.target); });
+      });
+      plates.forEach(function (lanes) { sizeObserver.observe(lanes); });
+    } else {
+      plates.forEach(align);
+      window.addEventListener('resize', function () { plates.forEach(align); });
+    }
+    if (window.IntersectionObserver) {
+      var observer = new window.IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.intersectionRatio >= .4) entry.target.classList.add('is-exchanging');
+          else if (!entry.isIntersecting) entry.target.classList.remove('is-exchanging');
+        });
+      }, {threshold: [0, .4]});
+      plates.forEach(function (lanes) { observer.observe(lanes); });
+    }
+  }
+
   function mountTaskVideos(document, window, media) {
     var players = new Map();
     Array.from(document.querySelectorAll('#task-carousel video')).forEach(function (video) {
@@ -622,6 +676,7 @@
 
     mountTaskCarousel(document, window, media);
     mountTaskVideos(document, window, media);
+    mountSwapRoutes(document, window);
 
     if (window.IntersectionObserver) {
       var emblemObserver = new window.IntersectionObserver(function (entries) {
@@ -767,14 +822,16 @@
     if (liveFinding) {
       var focusButton = $('[data-f2-play]', liveFinding.closest('.ambient-figure'));
       focusButton.setAttribute('aria-controls', liveFinding.id);
-      var focusSteps = ['trained', 'earlier', 'choice'];
+      var readingCue = $('#f2-reading-cue', liveFinding);
+      var focusSteps = ['example', 'trained', 'earlier', 'choice'];
       var canHighlight = function () { return !document.hidden && !$('dialog[open]'); };
       var focusLoop = createPlayback({
-        delay: 3600,
+        delay: 5200,
         allowed: canHighlight,
         advance: function () {
           var current = focusSteps.indexOf(liveFinding.dataset.focus);
           liveFinding.dataset.focus = focusSteps[(current + 1) % focusSteps.length];
+          readingCue.textContent = findingTwoReadingCue(liveFinding.dataset.focus, liveFinding.dataset.percent);
         },
         change: function (running) {
           liveFinding.classList.toggle('is-motion-paused', !running);
@@ -794,14 +851,15 @@
         else livePlayback.userPlay();
       });
       focusLoop.stop();
-      ambientScenes.set(liveFinding, livePlayback);
+      // Start the reading sequence when the example prediction is actually visible.
+      ambientScenes.set($('[data-f2-live-record="2:1"]', liveFinding), livePlayback);
       if (!window.IntersectionObserver) livePlayback.enter();
     }
     if (window.IntersectionObserver) {
       var sceneObserver = new window.IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var playback = ambientScenes.get(entry.target);
-          var visibleThreshold = entry.target.matches('.representation-live, #f2-live') ? 0.15 : 0.6;
+          var visibleThreshold = entry.target.matches('.representation-live') ? 0.15 : 0.6;
           if (entry.isIntersecting && entry.intersectionRatio >= visibleThreshold) playback.enter();
           else playback.leave();
         });
@@ -1053,6 +1111,7 @@
           $('#f2-records').dataset.percent = snapshot.percent;
           if (liveFinding) {
             liveFinding.dataset.percent = snapshot.percent;
+            readingCue.textContent = findingTwoReadingCue(liveFinding.dataset.focus, snapshot.percent);
             liveSlider.value = snapshot.percent;
             liveSlider.setAttribute('aria-valuetext', snapshot.percent + '% test noise');
             liveValue.textContent = snapshot.percent + '%';
@@ -1116,10 +1175,35 @@
 
     // Scrolling changes explanation emphasis only. Experimental state is owned
     // exclusively by the manual controls and their requested recordings.
+    var pageHeader = $('.header');
+    var sectionLinks = $$('nav a[href^="#"]', pageHeader).map(function (link) {
+      return { link: link, section: document.getElementById(link.hash.slice(1)) };
+    });
+    var currentSectionLink = null;
+    function updateSectionNavigation(viewport) {
+      var evidence = $('.evidence-dialog[open]');
+      var readingLine = evidence ? evidence.closest('section').getBoundingClientRect().top + 1 :
+        Math.min(viewport, pageHeader.getBoundingClientRect().bottom + 110);
+      var next = null;
+      // The last chapter can be shorter than the space below the reading line.
+      if (!evidence && window.scrollY > 0 && Math.ceil(window.scrollY + viewport) >= document.documentElement.scrollHeight) {
+        next = sectionLinks[sectionLinks.length - 1].link;
+      } else {
+        for (var item of sectionLinks) {
+          if (item.section.getBoundingClientRect().top > readingLine) break;
+          next = item.link;
+        }
+      }
+      if (next === currentSectionLink) return;
+      if (currentSectionLink) currentSectionLink.removeAttribute('aria-current');
+      if (next) next.setAttribute('aria-current', 'location');
+      currentSectionLink = next;
+    }
     var queued = false;
     function updateReading() {
       queued = false;
       var viewport = window.innerHeight;
+      updateSectionNavigation(viewport);
       $$('[data-chapter]').forEach(function (chapter) {
         var steps = $$('.story-step', chapter);
         var rect = chapter.getBoundingClientRect();
@@ -1151,8 +1235,12 @@
     }
     window.addEventListener('scroll', scheduleReading, { passive: true });
     window.addEventListener('resize', scheduleReading);
+    window.addEventListener('hashchange', scheduleReading);
+    window.addEventListener('pageshow', scheduleReading);
+    $$('.evidence-dialog').forEach(function (evidence) { evidence.addEventListener('close', scheduleReading); });
     if (window.ResizeObserver) {
       var sizeObserver = new window.ResizeObserver(scheduleReading);
+      sizeObserver.observe($('#main'));
       $$('.sticky-visual').forEach(function (visual) { sizeObserver.observe(visual); });
     }
 
@@ -1258,6 +1346,7 @@
     createPlayback: createPlayback,
     createMatrixSnapshot: createMatrixSnapshot,
     findingTwoGuide: findingTwoGuide,
+    findingTwoReadingCue: findingTwoReadingCue,
     visualFitsViewport: visualFitsViewport,
     chapterProgress: chapterProgress,
     readingPhase: readingPhase,
