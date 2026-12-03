@@ -20,16 +20,17 @@ function ext(url,label,cl='article-link'){return '<a class="'+cl+'" href="'+esc(
 function chip(act,val,label,current){return '<button class="chip" data-act="'+act+'" data-val="'+esc(val)+'" aria-pressed="'+(String(val)===String(current))+'">'+esc(label)+'</button>'}
 function picture(src,alt){return '<button class="case-img" data-act="image" data-src="'+esc(src)+'" data-label="'+esc(alt)+'"><img src="'+esc(src)+'" alt="'+esc(alt)+'，点击放大"></button>'}
 const chapters=[
+ {id:'plan',title:'大学规划',short:'选一个方向，安排这一学期',note:'从想尝试的方向出发，决定本周先做哪一件事。',spot:'plan',tone:'lemon',wash:'#faf0bf'},
  {id:'campus',title:'打破信息差',short:'去哪里找校内机会',note:'从校区主页找到原通知、附件和截止时间。',spot:'discover',tone:'mint',wash:'#d6f0e4'},
  {id:'question',title:'从兴趣到选题',short:'把兴趣变成一个好问题',note:'跟着一篇关键矿产报告，把大话题缩小到手头的材料。',spot:'focus',tone:'lilac',wash:'#e5dafa'},
  {id:'team',title:'找项目与队友',short:'带着第一份作品进团队',note:'看清项目要做什么，再挑一份能说明你会做的作品。',spot:'team',tone:'blue',wash:'#dceafb'},
- {id:'papers',title:'写好结课论文',short:'拆解三篇真实课程作业',note:'翻开三篇课程作业，看一个问题怎样写成一篇文章。',spot:'write',tone:'peach',wash:'#ffe4cd'}
+ {id:'papers',title:'写好结课论文',short:'翻阅三篇课程论文原文',note:'打开原版 PDF，翻看正文、图表和注释。',spot:'write',tone:'peach',wash:'#ffe4cd'}
 ];
 const portals=window.PORTALS, papers=window.PAPERS;
 const portalIcons=['globe','book','people','pin','building','vpn'];
-const state={page:'home',portal:'campus',step:0,project:0,role:0,paper:'korea'};
+const state={page:'home',pathway:0,portal:'campus',step:0,project:0,role:0,paper:'korea'};
 const draftNames={question:'我的研究问题',action:'我这周先做什么'};
-let lastFocus=null,readingPaper=null;
+let lastFocus=null;
 function readDraft(key){try{return localStorage.getItem('wh-research-'+key)||''}catch(e){return ''}}
 function persistDraft(key,value){try{localStorage.setItem('wh-research-'+key,value);return true}catch(e){return false}}
 function renderMap(){ $('#chapter-grid').innerHTML=chapters.map((c,i)=>'<a class="chapter-card" href="#'+c.id+'" data-tone="'+c.tone+'"><span class="card-num">0'+(i+1)+'</span><img src="media/spot-'+c.spot+'.webp" alt=""><div class="card-body"><h3>'+c.title+'</h3><p>'+c.short+'</p></div><span class="card-next">'+icon('next')+'</span></a>').join('') }
@@ -43,11 +44,11 @@ function setRoute(){
  if(isHome){document.title='科研手记 · 大一怎么开始做科研？';if(slug==='map')requestAnimationFrame(()=>$('#map').scrollIntoView({block:'start'}));else window.scrollTo({top:0,behavior:'instant'});return}
  const c=chapters[idx];document.title=c.title+' · 科研手记';$('#crumb').textContent=c.title;
  $('#progress').innerHTML=chapters.map((v,i)=>'<a class="progress-bar '+(i===idx?'on':'')+'" href="#'+v.id+'" aria-label="第 '+(i+1)+' 章 '+v.title+'"></a>').join('');
- const pages=[campusPage,questionPage,teamPage,paperPage];
+ const pages=[planningPage,campusPage,questionPage,teamPage,paperPage];
  $('#lesson').innerHTML=header(c,idx)+pages[idx]();
  $('#prev').href=idx?'#'+chapters[idx-1].id:'#home';$('#prev').innerHTML=icon('back')+(idx?'上一章':'回到首页');
- $('#next').href=idx===3?'#map':'#'+chapters[idx+1].id;$('#next').innerHTML=idx===3?icon('grid')+'回到探索地图':'下一章'+icon('next');
- $('#page-count').textContent='0'+(idx+1)+' / 04';window.scrollTo({top:0,behavior:'instant'});
+ $('#next').href=idx===chapters.length-1?'#map':'#'+chapters[idx+1].id;$('#next').innerHTML=idx===chapters.length-1?icon('grid')+'回到探索地图':'下一章'+icon('next');
+ $('#page-count').textContent='0'+(idx+1)+' / 0'+chapters.length;window.scrollTo({top:0,behavior:'instant'});
  $('#lesson').classList.remove('route-enter');void $('#lesson').offsetWidth;$('#lesson').classList.add('route-enter');
 }
 function campusPage(){return '<div class="portal-layout"><div class="portal-rail" aria-label="学校站点">'+portals.map((p,i)=>'<button data-act="portal" data-val="'+p.id+'" aria-pressed="'+(state.portal===p.id)+'">'+icon(portalIcons[i])+esc(p.name)+'</button>').join('')+'</div><div id="portal-detail" class="portal-window">'+portalDetail()+'</div></div><div class="campus-resources"><strong>继续找资料</strong>'+ext('https://iis.wh.sdu.edu.cn/','国际问题研究院')+ext('https://library.sdu.edu.cn/','山东大学图书馆')+'</div>'}
@@ -86,10 +87,18 @@ const contestRows=[
  ['中国国际大学生创新大赛','做过试用或服务试点','展示作品、试用记录、用户反馈和项目计划。'],
  ['全国大学生数学建模竞赛','喜欢数学、编程或数据分析','组队围绕给定问题建模、求解，把结果写成论文。']
 ];
-function teamPage(){return '<section class="pane"><h2>先选自己想做的事</h2><div class="tabs section-gap">'+projects.map((p,i)=>chip('project',i,p.name,state.project)).join('')+'</div><div id="project-detail">'+projectView()+'</div></section><div class="split section-gap"><section class="pane"><div class="clue">拆一张招募海报</div><h2>简历后面附什么？</h2><div class="role-layout"><button class="poster" data-act="image" data-src="media/recruit.webp" data-label="芯连智造 · 项目招募海报"><img src="media/recruit.webp" alt="芯连智造原招募海报"><span>点击放大海报</span></button><div><div class="switches">'+roles.map((r,i)=>chip('role',i,r[0],state.role)).join('')+'</div><div id="role-detail">'+roleView()+'</div></div></div></section><section class="pane"><div class="clue">找导师和队友</div><h2>用两页材料约一次讨论</h2><ol class="loose-list"><li>第一页面向老师。写清选题，贴一段政策原文，标出自己拿不准的地方。</li><li>第二页面向队友。带一份问卷草稿，一人试问、一人记下对方听不懂的词。</li><li>例：产业政策提到了人工智能，问卷要怎样问，才能知道居民实际用过哪项服务？</li></ol><div class="section-gap">'+ext('https://snea.wh.sdu.edu.cn/szdw/gjzzyjjx.htm','查看学院教师介绍')+'</div></section></div><details class="fold"><summary>手头的作品适合投哪类比赛？</summary><div class="table-wrap"><table><thead><tr><th>赛项</th><th>手头材料</th><th>下一步</th></tr></thead><tbody>'+contestRows.map(row=>'<tr>'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="action-row" style="margin-bottom:14px"><button class="mini-link" data-act="image" data-src="media/contest.webp" data-label="PPT 附图 · 创新创业类比赛流程">'+icon('zoom')+'查看备赛流程原图</button>'+ext('https://www.sps.sdu.edu.cn/info/1116/17724.htm','查看往届“小挑”校赛通知')+'</div></details><details class="fold"><summary>这学期的时间怎么分？</summary><div class="role-guide"><p><b>想继续读研</b>　先排好课程与语言学习，再选一个能持续投入的研究任务。</p><p><b>想尝试公共部门工作</b>　从调研、政策材料或基层实践入手，留下一份简报。</p><p><b>想找企业实习</b>　选一个感兴趣的岗位，把课程成果整理成可以展示的分析表或案例。</p><p>涉及综合评价时，查自己的年级和学院当年发布的认定办法。</p></div></details>'}
+function teamPage(){return '<section class="pane"><h2>先选自己想做的事</h2><div class="tabs section-gap">'+projects.map((p,i)=>chip('project',i,p.name,state.project)).join('')+'</div><div id="project-detail">'+projectView()+'</div></section><div class="split section-gap"><section class="pane"><div class="clue">拆一张招募海报</div><h2>简历后面附什么？</h2><div class="role-layout"><button class="poster" data-act="image" data-src="media/recruit.webp" data-label="芯连智造 · 项目招募海报"><img src="media/recruit.webp" alt="芯连智造原招募海报"><span>点击放大海报</span></button><div><div class="switches">'+roles.map((r,i)=>chip('role',i,r[0],state.role)).join('')+'</div><div id="role-detail">'+roleView()+'</div></div></div></section><section class="pane"><div class="clue">找导师和队友</div><h2>用两页材料约一次讨论</h2><ol class="loose-list"><li>第一页面向老师。写清选题，贴一段政策原文，标出自己拿不准的地方。</li><li>第二页面向队友。带一份问卷草稿，一人试问、一人记下对方听不懂的词。</li><li>例：产业政策提到了人工智能，问卷要怎样问，才能知道居民实际用过哪项服务？</li></ol><div class="section-gap">'+ext('https://snea.wh.sdu.edu.cn/szdw/gjzzyjjx.htm','查看学院教师介绍')+'</div></section></div><details class="fold"><summary>手头的作品适合投哪类比赛？</summary><div class="table-wrap"><table><thead><tr><th>赛项</th><th>手头材料</th><th>下一步</th></tr></thead><tbody>'+contestRows.map(row=>'<tr>'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="action-row" style="margin-bottom:14px"><button class="mini-link" data-act="image" data-src="media/contest.webp" data-label="PPT 附图 · 创新创业类比赛流程">'+icon('zoom')+'查看备赛流程原图</button>'+ext('https://www.sps.sdu.edu.cn/info/1116/17724.htm','查看往届“小挑”校赛通知')+'</div></details>'}
 function selectedPaper(){return papers.find(p=>p.id===state.paper)}
-function paperDetail(){const p=selectedPaper();return '<div class="clue">'+esc(p.course)+' · '+esc(p.kind)+'</div><h2 class="paper-original" lang="'+p.lang+'">'+esc(p.title)+'</h2><dl class="info-row">'+[['研究问题',p.question],['用了什么',p.evidence],['怎样展开',p.structure]].map(r=>'<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')+'</dl><div class="lab-note"><strong>带着问题读</strong>'+esc(p.lesson)+'</div><div class="action-row section-gap"><button class="btn dark" data-act="paper-read" data-val="focus">'+icon('target')+esc(p.focus)+'</button><button class="btn light" data-act="paper-read" data-val="full">'+icon('book')+'阅读原文</button></div>'}
-function paperPage(){return '<div class="paper-layout"><div class="paper-rail" aria-label="选择课程论文">'+papers.map(p=>'<button data-act="paper" data-val="'+p.id+'" aria-pressed="'+(p.id===state.paper)+'"><small>'+esc(p.course)+'</small><strong>'+esc(p.short)+'</strong></button>').join('')+'</div><section class="pane paper-detail" id="paper-detail">'+paperDetail()+'</section></div><section class="pane section-gap"><h2>写自己的第一稿</h2><div class="draft-steps">'+[
+function paperDetail() {
+ const p=selectedPaper();
+ return '<div class="document-info"><div><div class="clue">'+esc(p.course)+' · 郭资融</div><h2 class="source-title" lang="'+p.lang+'">'+esc(p.title)+'</h2>'+
+   (p.subtitle?'<p class="source-subtitle" lang="'+p.lang+'">'+esc(p.subtitle)+'</p>':'')+'</div><div class="action-row">'+
+   ext(p.file,'打开 PDF 原文','btn dark')+'<a class="btn light" href="'+p.file+'" download>'+icon('download')+'下载 PDF</a></div></div>'+
+   '<iframe class="original-reader" src="pdf-reader.html?paper='+p.id+'" title="'+esc(p.course)+'论文原版 PDF 阅读器" allow="fullscreen"></iframe>';
+}
+function paperPage() {
+ const catalog=papers.map(p=>'<button class="document-choice" data-act="paper" data-val="'+p.id+'" aria-pressed="'+(p.id===state.paper)+'"><span class="document-cover"><img src="'+p.cover+'" alt=""></span><span><small>'+esc(p.course)+'</small><strong>'+esc(p.short)+'</strong><i>PDF · '+p.pages+' 页</i></span></button>').join('');
+ return '<div class="document-library"><div class="document-shelf" aria-label="选择论文原文">'+catalog+'</div><section class="pane document-panel" id="paper-detail">'+paperDetail()+'</section></div>'+'<section class="pane section-gap"><h2>写自己的第一稿</h2><div class="draft-steps">'+[
  ['先写问题','把题目改写成一句问句，圈出研究对象和时间。'],
  ['给材料排队','给每项判断配一份材料，记下作者、日期和页码。'],
  ['让段落回答问题','先写本段判断，再摆出证据，解释证据如何支持判断。'],
@@ -99,7 +108,6 @@ function openViewer(title,kicker,html){
  lastFocus=document.activeElement;$('#dlg-title').textContent=title;$('#dlg-kicker').textContent=kicker;$('#dlg-content').innerHTML=html;
  $('#viewer').showModal();document.body.style.overflow='hidden';$('#close-viewer').focus()
 }
-function openPaper(section){const p=selectedPaper();readingPaper=p;openViewer(p.short,p.course+' · 课程论文','<div class="reading-actions"><button class="chip" data-act="reader-nav" data-val="full" aria-pressed="'+(section==='full')+'">从头阅读</button><button class="chip" data-act="reader-nav" data-val="focus" aria-pressed="'+(section==='focus')+'">'+esc(p.focus)+'</button>'+ext(p.file,'独立打开全文')+'</div><iframe class="reader-frame" title="'+esc(p.title)+'" src="'+p.file+(section==='focus'?'#reading-focus':'')+'"></iframe>')}
 function updatePressed(action,val){$$('[data-act="'+action+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val)===String(val)))}
 function selectPortal(id){state.portal=id;$('#portal-detail').innerHTML=portalDetail();updatePressed('portal',id)}
 function exportNotes(){const rows=Object.entries(draftNames).map(([key,title])=>[title,$('[data-draft="'+key+'"]')?.value??readDraft(key)]).filter(r=>r[1].trim());if(!rows.length){const field=$('[data-draft]');if(field){$('#draft-msg-'+field.dataset.draft).textContent='写下一句话后就可以导出。';field.focus()}return}
@@ -117,14 +125,13 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b)return;
  const {act,val}=b.dataset;
  switch(act){
+ case 'pathway':state.pathway=Number(val);$('#pathway-detail').innerHTML=pathwayDetail();updatePressed(act,val);break;
  case 'portal':selectPortal(val);break;
  case 'stage':setStep(Number(val));break;
  case 'project':state.project=Number(val);$('#project-detail').innerHTML=projectView();updatePressed(act,val);break;
  case 'role':state.role=Number(val);$('#role-detail').innerHTML=roleView();updatePressed(act,val);break;
  case 'paper':state.paper=val;$('#paper-detail').innerHTML=paperDetail();updatePressed(act,val);break;
  case 'image':openViewer(b.dataset.label,'课堂材料','<img alt="'+esc(b.dataset.label)+'" src="'+esc(b.dataset.src)+'">');break;
- case 'paper-read':openPaper(val);break;
- case 'reader-nav':if(readingPaper){const f=$('.reader-frame');f.src=readingPaper.file+(val==='focus'?'#reading-focus':'');if(val==='full'){try{f.contentWindow.scrollTo(0,0)}catch(e){}}updatePressed(act,val)}break;
  case 'download':exportNotes();break;
  case 'motion':{const c=$('.research-model').modelControls;if(!c)break;if(c.paused)c.play();else c.pause();b.innerHTML=icon(c.paused?'play':'pause');b.setAttribute('aria-label',c.paused?'继续转动':'暂停转动');b.title=c.paused?'继续转动':'暂停转动';break}
  }
@@ -132,7 +139,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const el=e.target;if(el.id==='question-range')setStep(Number(el.value));if(el.dataset.draft){const key=el.dataset.draft;$('#draft-msg-'+key).textContent=persistDraft(key,el.value)?'已在此浏览器保存':'当前笔记可直接导出'}});
 $('#close-viewer').addEventListener('click',()=>$('#viewer').close());
 $('#viewer').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
-$('#viewer').addEventListener('close',()=>{document.body.style.overflow='';$('#dlg-content').innerHTML='';readingPaper=null;if(lastFocus?.isConnected&&lastFocus.offsetParent)lastFocus.focus({preventScroll:true})});
+$('#viewer').addEventListener('close',()=>{document.body.style.overflow='';$('#dlg-content').innerHTML='';if(lastFocus?.isConnected&&lastFocus.offsetParent)lastFocus.focus({preventScroll:true})});
 $('#fullscreen').addEventListener('click',toggleFullscreen);
 document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
 $('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',open)});

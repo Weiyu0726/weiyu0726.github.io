@@ -1,50 +1,19 @@
 window.PAPERS = [
   {
-    "id": "korea",
-    "short": "朝韩边境事件",
-    "title": "朝韩低烈度心理战的制度背景、形成机制与安全效应",
-    "subtitle": "基于朝韩边境“垃圾气球—K-pop”事件分析",
-    "course": "朝韩关系概论",
-    "kind": "案例分析",
-    "question": "签过缓和协议以后，朝韩边境的气球与扩音器事件为什么还会反复出现？",
-    "evidence": "将朝韩协议和公开报道排成时间线，梳理缓和措施与摩擦再起的先后关系。",
-    "structure": "绪论提出疑问，理论部分引入安全困境、强制外交和信息政治，再依次解释制度背景、形成机制与安全效应。",
-    "lesson": "看图 2，把 2018 年协议与 2024 年事件放在同一条时间线上。再读图前的“制度承诺与互信缺口”，看作者怎样从时间顺序追问原因。",
-    "file": "papers/korea.html",
-    "format": "html",
-    "focus": "图 2 · 协议与事件时间线",
-    "lang": "zh-CN"
+    id: 'korea', short: '朝韩低烈度心理战', course: '朝韩关系概论', pages: 7, lang: 'zh-CN',
+    title: '朝韩低烈度心理战的制度背景、形成机制与安全效应',
+    subtitle: '——基于朝韩边境“垃圾气球—K-pop”事件分析',
+    file: 'papers/original/korea.pdf', cover: 'papers/original/korea-cover.webp'
   },
   {
-    "id": "reef",
-    "short": "冲之鸟礁争议",
-    "title": "Okinotorishima: Island, Rock or Strategic Precedent?",
-    "subtitle": "Managed Cold Treatment and Limited Functional Cooperation as a Short-Term Path",
-    "course": "海洋政治学",
-    "kind": "政策比较",
-    "question": "当岛礁法律地位存在争议时，哪种短期安排能够降低海上摩擦？",
-    "evidence": "结合《联合国海洋法公约》第 121 条、各方立场和国际案例，比较不同政策选择。",
-    "structure": "交代争议与相关方，列出政策选项，说明比较方法，再从可行性、法律立场与风险讨论推荐方案。",
-    "lesson": "看第三节表 1，先读“可行性”一列，比较五种选项，再看每种方案的主要弱点。最后一行写出了作者为什么提出组合方案。",
-    "file": "papers/reef.html",
-    "format": "html",
-    "focus": "表 1 · 政策选项比较",
-    "lang": "en"
+    id: 'reef', short: '冲之鸟礁争议', course: '海洋政治学', pages: 6, lang: 'en',
+    title: 'Okinotorishima: Island, Rock or Strategic Precedent?',
+    subtitle: 'Managed Cold Treatment and Limited Functional Cooperation as a Short-Term Path',
+    file: 'papers/original/reef.pdf', cover: 'papers/original/reef-cover.webp'
   },
   {
-    "id": "gcc",
-    "short": "中国与海合会",
-    "title": "China-GCC Regional Economic Integration: Significance, Challenges and Pathways",
-    "subtitle": "",
-    "course": "区域经济一体化",
-    "kind": "区域经济分析",
-    "question": "中国与海合会如何从能源贸易走向更深入的产业合作？",
-    "evidence": "从比较优势、规模经济与深度一体化入手，梳理供应链、产业协调和绿色标准三项挑战。",
-    "structure": "先用理论解释合作动因，第四节分析挑战，第五节按同一顺序逐项提出合作路径。",
-    "lesson": "对照第四节和第五节：运输通道风险对应物流互联，产业协调对应自贸谈判，绿色规则差异对应标准衔接。图 2 把三组关系画在了一起。",
-    "file": "papers/gcc.html",
-    "format": "html",
-    "focus": "图 2 · 挑战与路径",
-    "lang": "en"
+    id: 'gcc', short: '中国与海合会', course: '区域经济一体化', pages: 5, lang: 'en',
+    title: 'China-GCC Regional Economic Integration: Significance, Challenges and Pathways',
+    subtitle: '', file: 'papers/original/gcc.pdf', cover: 'papers/original/gcc-cover.webp'
   }
 ];
