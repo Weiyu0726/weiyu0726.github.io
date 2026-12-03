@@ -36,7 +36,7 @@ function persistDraft(key,value){try{localStorage.setItem('wh-research-'+key,val
 function renderMap(){ $('#chapter-grid').innerHTML=chapters.map((c,i)=>'<a class="chapter-card" href="#'+c.id+'" data-tone="'+c.tone+'"><span class="card-num">0'+(i+1)+'</span><img src="media/spot-'+c.spot+'.webp" alt=""><div class="card-body"><h3>'+c.title+'</h3><p>'+c.short+'</p></div><span class="card-next">'+icon('next')+'</span></a>').join('') }
 function header(c,i){return '<div class="chapter-top" style="--wash:'+c.wash+'"><div><div class="eyeline"><span></span>CHAPTER 0'+(i+1)+'</div><h1>'+c.title+'</h1><p>'+c.note+'</p></div><img src="media/spot-'+c.spot+'.webp" alt=""></div>'}
 function setRoute(){
- const target=location.hash.slice(1),slug=target==='resume'?'team':target,idx=chapters.findIndex(c=>c.id===slug),isHome=idx<0;
+ const target=location.hash.slice(1),slug=({resume:'team',formats:'papers'})[target]||target,idx=chapters.findIndex(c=>c.id===slug),isHome=idx<0;
  state.page=isHome?'home':slug;$('#home-view').hidden=!isHome;$('#lesson-view').hidden=isHome;
  $$('#nav a').forEach(a=>{if(a.hash==='#'+state.page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
@@ -50,7 +50,7 @@ function setRoute(){
  $('#next').href=idx===chapters.length-1?'#map':'#'+chapters[idx+1].id;$('#next').innerHTML=idx===chapters.length-1?icon('grid')+'回到探索地图':'下一章'+icon('next');
  $('#page-count').textContent='0'+(idx+1)+' / 0'+chapters.length;window.scrollTo({top:0,behavior:'instant'});
  $('#lesson').classList.remove('route-enter');void $('#lesson').offsetWidth;$('#lesson').classList.add('route-enter');
- if(target==='resume')requestAnimationFrame(()=>$('#resume')?.scrollIntoView({block:'start',behavior:'instant'}));
+ if(target==='resume'||target==='formats')requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'start',behavior:'instant'}));
 }
 function campusPage(){return '<div class="portal-layout"><div class="portal-rail" aria-label="学校站点">'+portals.map((p,i)=>'<button data-act="portal" data-val="'+p.id+'" aria-pressed="'+(state.portal===p.id)+'">'+icon(portalIcons[i])+esc(p.name)+'</button>').join('')+'</div><div id="portal-detail" class="portal-window">'+portalDetail()+'</div></div><div class="campus-resources"><strong>继续找资料</strong>'+ext('https://iis.wh.sdu.edu.cn/','国际问题研究院')+ext('https://library.sdu.edu.cn/','山东大学图书馆')+'</div>'}
 function portalDetail(){
@@ -128,9 +128,25 @@ function paperDetail() {
    ext(p.file,'打开 PDF 原文','btn dark')+'<a class="btn light" href="'+p.file+'" download>'+icon('download')+'下载 PDF</a></div></div>'+
    '<iframe class="original-reader" src="pdf-reader.html?paper='+p.id+'" title="'+esc(p.course)+'论文原版 PDF 阅读器" allow="fullscreen"></iframe>';
 }
+function formatSection() {
+ const cards=window.PAPER_FORMATS.map(doc=>`
+  <article class="format-card">
+    <h3>${esc(doc.title)}</h3><p>${esc(doc.description)}</p>
+    <div class="action-row">
+      <button class="btn dark" data-act="format-preview" data-val="${doc.id}" aria-label="在线预览：${esc(doc.title)}">${icon('book')}在线预览</button>
+      <a class="btn light" href="${doc.word}" download="${esc(doc.title)}.docx" aria-label="下载 Word：${esc(doc.title)}">${icon('download')}下载 Word</a>
+    </div>
+  </article>`).join('');
+ return '<section id="formats" class="pane format-section" aria-labelledby="formats-title"><h2 id="formats-title">学院论文格式文件</h2><div class="format-grid">'+cards+'</div></section>';
+}
+function openFormat(id) {
+ const doc=window.PAPER_FORMATS.find(item=>item.id===id);
+ if(!doc)return;
+ openViewer(doc.title,'学院论文格式文件','<iframe src="pdf-reader.html?paper='+doc.id+'&amp;v=formats1" title="'+esc(doc.title)+'在线预览" allow="fullscreen"></iframe>');
+}
 function paperPage() {
  const catalog=papers.map(p=>'<button class="document-choice" data-act="paper" data-val="'+p.id+'" aria-pressed="'+(p.id===state.paper)+'"><span class="document-cover"><img src="'+p.cover+'" alt=""></span><span><small>'+esc(p.course)+'</small><strong>'+esc(p.short)+'</strong><i>PDF · '+p.pages+' 页</i></span></button>').join('');
- return '<div class="document-library"><div class="document-shelf" aria-label="选择论文原文">'+catalog+'</div><section class="pane document-panel" id="paper-detail">'+paperDetail()+'</section></div>'+'<section class="pane section-gap"><h2>写自己的第一稿</h2><div class="draft-steps">'+[
+ return formatSection()+'<div class="document-library section-gap"><h2 class="papers-heading">课程论文原文</h2><div class="document-shelf" aria-label="选择论文原文">'+catalog+'</div><section class="pane document-panel" id="paper-detail">'+paperDetail()+'</section></div>'+'<section class="pane section-gap"><h2>写自己的第一稿</h2><div class="draft-steps">'+[
  ['先写问题','把题目改写成一句问句，圈出研究对象和时间。'],
  ['给材料排队','给每项判断配一份材料，记下作者、日期和页码。'],
  ['让段落回答问题','先写本段判断，再摆出证据，解释证据如何支持判断。'],
@@ -162,6 +178,7 @@ document.addEventListener('click',e=>{
  case 'stage':setStep(Number(val));break;
  case 'project':state.project=Number(val);$('#project-detail').innerHTML=projectView();updatePressed(act,val);break;
  case 'role':state.role=Number(val);$('#role-detail').innerHTML=roleView();updatePressed(act,val);break;
+ case 'format-preview':openFormat(val);break;
  case 'paper':state.paper=val;$('#paper-detail').innerHTML=paperDetail();updatePressed(act,val);break;
  case 'resume-open':showResume(Number(val));break;
  case 'resume-prev':showResume(Number($('.resume-stage').dataset.index)-1);break;

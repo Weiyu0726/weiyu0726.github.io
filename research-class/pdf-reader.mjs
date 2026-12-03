@@ -1,4 +1,5 @@
-const paper = window.PAPERS.find(item => item.id === new URLSearchParams(location.search).get('paper')) || window.PAPERS[0];
+const documentId = new URLSearchParams(location.search).get('paper');
+const paper = [...window.PAPERS, ...window.PAPER_FORMATS].find(item => item.id === documentId) || window.PAPERS[0];
 const surface = document.querySelector('#surface');
 const sheet = document.querySelector('#sheet');
 const message = document.querySelector('#message');
