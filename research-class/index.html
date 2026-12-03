@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5fc"><title>科研手记 · 大一怎么开始做科研？</title><meta name="description" content="山东大学（威海）2026 级政经班科研班会。找校内机会、练习选题、准备报名作品，阅读三篇结课论文。"><link rel="icon" href="media/favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hero/hero.css"><script defer src="hero/hero.js"></script><script defer src="campus-data.js"></script><script defer src="papers/papers-data.js"></script><script defer src="app.js"></script></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="shell head-in">
+<a class="brand" href="#home" aria-label="科研手记首页"><span class="brand-mark" aria-hidden="true"><i></i></span><span>科研手记</span></a>
+<nav id="nav" aria-label="主导航"><a href="#home">首页</a><a href="#campus">打破信息差</a><a href="#question">从兴趣到选题</a><a href="#team">找项目与队友</a><a href="#papers">结课论文</a></nav>
+<div class="head-controls"><button id="fullscreen" class="full-btn" type="button"><i data-icon="expand"></i><span>全屏展示</span></button><button id="menu" class="menu-btn" aria-label="章节菜单" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button></div></div></header>
+<main id="main" tabindex="-1">
+<div id="home-view" class="shell">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-grid"></div>
+<div class="hero-copy">
+<span class="class-tag"><span class="tag-dot"></span>2026 级政经班 · 科研班会</span>
+<h1 id="hero-title">大一怎么<br><span>开始做科研？</span></h1>
+<p class="intro">从一条校园通知，到你的第一篇论文。</p>
+<div class="speaker"><span class="speaker-icon"><i data-icon="mic"></i></span><strong>郭资融</strong><span class="speaker-rule"></span><span>山东大学东北亚学院</span></div>
+<div class="hero-actions"><a class="btn dark" href="#campus"><i data-icon="play"></i>开始探索</a><a class="btn light" href="#map"><i data-icon="grid"></i>浏览章节</a></div>
+</div>
+<div class="hero-art"><div class="model-orbit"></div><div class="research-model"><img class="research-model-image" src="hero/frames/cover.webp" alt="悬浮的紫色螺旋研究笔记本、铅笔和星形书签，可拖动旋转" draggable="false" fetchpriority="high"></div><span class="model-hint"><i data-icon="orbit"></i>拖动旋转</span></div>
+</section>
+<section class="chapter-map" id="map" aria-labelledby="map-title"><div class="map-heading"><div><p class="overline"><span></span>CHAPTER MAP</p><h2 id="map-title">班会探索地图</h2></div><span class="map-meta"><i data-icon="layers"></i>4 个章节</span></div><div class="chapter-grid" id="chapter-grid"></div></section>
+<footer class="foot"><span>科研手记 <b> / </b> 山东大学（威海）</span><span>2026 级政经班</span></footer></div>
+<div id="lesson-view" class="shell" hidden>
+<div class="lesson-bar"><a href="#home"><i data-icon="home"></i> 首页</a><span>/</span><span id="crumb"></span><div id="progress" aria-label="章节进度"></div></div>
+<div id="lesson"></div>
+<div class="lesson-pager"><a id="prev" class="btn light"></a><span id="page-count"></span><a id="next" class="btn dark"></a></div>
+</div>
+</main>
+<dialog id="viewer"><div class="dlg-head"><div><small id="dlg-kicker"></small><strong id="dlg-title"></strong></div><button class="round" id="close-viewer" aria-label="关闭"><i data-icon="close"></i></button></div><div id="dlg-content"></div></dialog>
+<div role="status" class="sr-only" id="status"></div>
+</body></html>
