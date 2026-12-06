@@ -441,10 +441,29 @@
     }, 0);
   }
 
+  function recycleTaskCard(cards, backwards) {
+    if (cards.length < 2) return;
+    if (backwards) {
+      var tail = cards.length - 1;
+      // Undo a forward step, including the extra Piper card at the tail.
+      if (cards[tail].dataset.robot === cards[0].dataset.robot &&
+          cards[tail - 1].dataset.robot !== cards[0].dataset.robot) tail--;
+      cards.unshift(cards.splice(tail, 1)[0]);
+      return;
+    }
+    var departing = cards.shift();
+    var last = cards[cards.length - 1];
+    var previous = cards[cards.length - 2];
+    // With five Piper clips and four Franka clips, fill the gap between two Piper clips on later laps.
+    if (previous && last.dataset.robot && previous.dataset.robot === last.dataset.robot &&
+        departing.dataset.robot && departing.dataset.robot !== last.dataset.robot) {
+      cards.splice(cards.length - 1, 0, departing);
+    } else cards.push(departing);
+  }
+
   function createTaskAutoScroll(options) {
     var frame = null;
     var previous = null;
-    var direction = 1;
     var active = false;
     var position = 0;
     function tick(time) {
@@ -452,12 +471,10 @@
       if (!active) return;
       if (previous === null) position = options.readPosition();
       else {
-        var maximum = options.maximum();
-        var next = position + direction * 28 * Math.min(64, Math.max(0, time - previous)) / 1000;
-        if (next >= maximum) { next = maximum; direction = -1; }
-        else if (next <= 0) { next = 0; direction = 1; }
-        position = next;
-        options.writePosition(next);
+        var boundary = options.boundary();
+        position += 28 * Math.min(64, Math.max(0, time - previous)) / 1000;
+        if (position >= boundary) position = boundary > 0 ? options.wrap(position, boundary) : 0;
+        options.writePosition(position);
       }
       previous = time;
       frame = options.requestFrame(tick);
@@ -627,10 +644,10 @@
       var observer = new window.IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var playback = players.get(entry.target);
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) playback.enter();
+          if (entry.isIntersecting) playback.enter();
           else playback.leave();
         });
-      }, {threshold: [0, 0.15]});
+      }, {threshold: 0});
       players.forEach(function (_, video) { observer.observe(video); });
     } else players.forEach(function (playback) { playback.enter(); });
     function refresh() { players.forEach(function (playback) { playback.refresh(); }); }
@@ -642,12 +659,16 @@
     var track = document.querySelector('#task-carousel');
     if (!track) return;
     var items = Array.from(track.querySelectorAll('.task-example'));
+    if (!items.length) return;
+    var visualOrder = items;
+    var stride = 0;
+    var boundary = 0;
     var requestedIndex = null;
     var drag = null;
     var scrollFrame = null;
     function geometry() {
       return {
-        offsets: items.map(function (item) { return item.offsetLeft - items[0].offsetLeft; }),
+        offsets: visualOrder.map(function (item) { return item.offsetLeft - visualOrder[0].offsetLeft; }),
         maximum: Math.max(0, track.scrollWidth - track.clientWidth)
       };
     }
@@ -655,10 +676,39 @@
       var layout = geometry();
       return taskCarouselIndex(track.scrollLeft, layout.offsets, layout.maximum);
     }
+    function restoreReadingOrder() {
+      if (visualOrder === items) return;
+      var anchor = visualOrder[index()];
+      var offset = track.scrollLeft - anchor.offsetLeft;
+      visualOrder = items;
+      items.forEach(function (item) { item.style.order = ''; });
+      track.scrollLeft = anchor.offsetLeft + offset;
+    }
+    function measureStride() {
+      stride = visualOrder.length > 1 ? visualOrder[1].getBoundingClientRect().left - visualOrder[0].getBoundingClientRect().left : 0;
+      boundary = Math.min(stride, Math.max(0, track.scrollWidth - track.clientWidth));
+    }
+    function wrap(position) {
+      if (boundary < stride) return position % boundary;
+      if (position >= 0 && position < stride) return position;
+      if (visualOrder === items) visualOrder = items.slice();
+      // Recycle offscreen cards behind the viewport without replacing their video elements.
+      while (position < 0) {
+        recycleTaskCard(visualOrder, true);
+        position += stride;
+      }
+      while (position >= stride) {
+        recycleTaskCard(visualOrder);
+        position -= stride;
+      }
+      visualOrder.forEach(function (item, i) { item.style.order = String(i); });
+      return position;
+    }
     function update() {
       scrollFrame = null;
+      if (requestedIndex === null) return;
       var layout = geometry();
-      if (requestedIndex !== null && Math.abs(track.scrollLeft - taskCarouselDestination(requestedIndex, layout.offsets, layout.maximum)) < 2) requestedIndex = null;
+      if (Math.abs(track.scrollLeft - taskCarouselDestination(requestedIndex, layout.offsets, layout.maximum)) < 2) requestedIndex = null;
     }
     function goTo(next) {
       var layout = geometry();
@@ -668,51 +718,58 @@
     }
     track.addEventListener('keydown', function (event) {
       if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) < 0) return;
+      track.classList.remove('mouse-positioned');
+      restoreReadingOrder();
       var current = requestedIndex === null ? index() : requestedIndex;
       var next = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: items.length - 1}[event.key];
-      if (next === undefined) return;
       event.preventDefault();
       goTo(next);
     });
     track.addEventListener('scroll', function () {
-      if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(update);
+      if (requestedIndex !== null && scrollFrame === null) scrollFrame = window.requestAnimationFrame(update);
     }, {passive: true});
-    track.addEventListener('wheel', function () { requestedIndex = null; }, {passive: true});
+    track.addEventListener('wheel', function () { requestedIndex = null; track.classList.remove('mouse-positioned'); }, {passive: true});
     track.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'mouse') { track.classList.remove('mouse-positioned'); return; }
+      if (event.button !== 0 || event.target.closest('button, a, video[controls]')) return;
+      if (requestedIndex !== null) track.scrollTo({left: track.scrollLeft, behavior: 'instant'});
       requestedIndex = null;
-      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button, a, video')) return;
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, left: track.scrollLeft, active: false};
+      measureStride();
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, position: track.scrollLeft, active: false};
+      track.setPointerCapture(event.pointerId);
+      event.preventDefault();
     });
     track.addEventListener('pointermove', function (event) {
       if (!drag || drag.id !== event.pointerId) return;
       var dx = event.clientX - drag.x;
       if (!drag.active) {
-        if (Math.abs(event.clientY - drag.y) > Math.abs(dx) + 6) { drag = null; return; }
+        if (Math.abs(event.clientY - drag.y) > Math.abs(dx) + 6) { endDrag(event); return; }
         if (Math.abs(dx) < 6) return;
         drag.active = true;
-        track.setPointerCapture(event.pointerId);
         track.classList.add('is-dragging');
+        track.classList.add('mouse-positioned');
       }
       event.preventDefault();
-      track.scrollLeft = drag.left - dx;
+      drag.position -= dx;
+      drag.position = boundary > 0 && boundary === stride ? wrap(drag.position) : Math.max(0, Math.min(boundary, drag.position));
+      drag.x = event.clientX;
+      track.scrollLeft = drag.position;
     });
     function endDrag(event) {
       if (!drag || drag.id !== event.pointerId) return;
-      var active = drag.active;
-      var next = index();
       drag = null;
       track.classList.remove('is-dragging');
       if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
-      if (active) goTo(next);
     }
     track.addEventListener('pointerup', endDrag);
     track.addEventListener('pointercancel', endDrag);
     track.addEventListener('lostpointercapture', endDrag);
-    track.addEventListener('pointerleave', function () { if (drag && !drag.active) drag = null; });
-    window.addEventListener('resize', function () { requestedIndex = null; update(); });
+    window.addEventListener('blur', function () { if (drag) endDrag({pointerId: drag.id}); });
+    window.addEventListener('resize', function () { requestedIndex = null; measureStride(); update(); });
     if (window.IntersectionObserver) {
+      measureStride();
       var visible = false;
-      var hovered = track.matches(':hover');
       var focused = track.matches(':focus-visible');
       var interacting = false;
       var resumeTimer = null;
@@ -721,34 +778,46 @@
         cancelFrame: function (id) { window.cancelAnimationFrame(id); },
         readPosition: function () { return track.scrollLeft; },
         writePosition: function (left) { track.scrollLeft = left; },
-        maximum: function () { return Math.max(0, track.scrollWidth - track.clientWidth); }
+        boundary: function () { return boundary; },
+        wrap: wrap
       });
       function refreshAutoScroll() {
         track.classList.toggle('has-auto-scroll', !media.matches);
-        autoScroll.setActive(visible && !document.hidden && !media.matches && !hovered && !focused && !interacting);
+        autoScroll.setActive(visible && !document.hidden && !media.matches && !focused && !interacting);
       }
       function pauseInteraction() {
         window.clearTimeout(resumeTimer);
         interacting = true;
         refreshAutoScroll();
       }
-      function resumeAfterInteraction() {
-        window.clearTimeout(resumeTimer);
-        resumeTimer = window.setTimeout(function () { interacting = false; refreshAutoScroll(); }, 1800);
+      function resumeInteraction() {
+        interacting = false;
+        refreshAutoScroll();
       }
-      track.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') { hovered = true; refreshAutoScroll(); } });
-      track.addEventListener('pointerleave', function () { hovered = false; refreshAutoScroll(); });
+      function resumeAfterInteraction(event) {
+        window.clearTimeout(resumeTimer);
+        if (event && event.pointerType === 'mouse') resumeInteraction();
+        else resumeTimer = window.setTimeout(resumeInteraction, 350);
+      }
       track.addEventListener('focusin', function (event) { focused = track.matches(':focus-visible') || event.target !== track; refreshAutoScroll(); });
       track.addEventListener('focusout', function (event) { focused = track.contains(event.relatedTarget); refreshAutoScroll(); });
       track.addEventListener('keydown', function () { focused = true; refreshAutoScroll(); });
-      track.addEventListener('pointerdown', pauseInteraction);
+      track.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        focused = false;
+        pauseInteraction();
+      });
       track.addEventListener('pointerup', resumeAfterInteraction);
       track.addEventListener('pointercancel', resumeAfterInteraction);
       track.addEventListener('lostpointercapture', resumeAfterInteraction);
-      window.addEventListener('pointerup', function () { if (interacting) resumeAfterInteraction(); });
+      window.addEventListener('pointerup', function (event) { if (interacting) resumeAfterInteraction(event); });
+      window.addEventListener('blur', function () { if (interacting) resumeAfterInteraction(); });
       track.addEventListener('wheel', function () { pauseInteraction(); resumeAfterInteraction(); }, {passive: true});
       document.addEventListener('visibilitychange', refreshAutoScroll);
-      media.addEventListener('change', refreshAutoScroll);
+      media.addEventListener('change', function () {
+        if (media.matches) restoreReadingOrder();
+        refreshAutoScroll();
+      });
       new window.IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         refreshAutoScroll();
@@ -1424,6 +1493,7 @@
     swapTransferState: swapTransferState,
     mountTaskVideos: mountTaskVideos,
     createTaskAutoScroll: createTaskAutoScroll,
+    recycleTaskCard: recycleTaskCard,
     taskCarouselDestination: taskCarouselDestination,
     taskCarouselIndex: taskCarouselIndex,
     mountTaskCarousel: mountTaskCarousel,

@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="/page/midivla/styles.css?v=findings-reader-1">
   <link rel="stylesheet" href="/page/midivla/scroll-story.css?v=20261011">
   <link rel="stylesheet" href="/page/midivla/discovery.css?v=reading-evidence-1">
-  <link rel="stylesheet" href="/page/midivla/clean-layout.css?v=reading-decisions-1">
+  <link rel="stylesheet" href="/page/midivla/clean-layout.css?v=demo-drag-2">
   <link rel="stylesheet" href="/page/midivla/representation-diagram.css?v=figure-column-2">
   <link rel="stylesheet" href="/page/midivla/overview-intro.css?v=ordered-transfer-3">
-  <link rel="stylesheet" href="/page/midivla/article-layout.css?v=figure-column-2">
+  <link rel="stylesheet" href="/page/midivla/article-layout.css?v=footer-spacing-1">
   <script src="/page/midivla/assets/noise-experiments.js?v=20260925-layer1-35000" defer></script>
   <script src="/page/midivla/journey-data.js?v=20261011-confirmed-stages" defer></script>
   <script src="/page/midivla/storyboard-data.js?v=20261009" defer></script>
-  <script src="/page/midivla/scroll-story.js?v=ordered-transfer-3" defer></script>
+  <script src="/page/midivla/scroll-story.js?v=demo-drag-2" defer></script>
 <link rel="canonical" href="https://weiyu0726.github.io/midivla/">
 </head>
 <body class="scroll-story">
@@ -46,11 +46,15 @@
 </section>
 <section class="task-showcase wrap" id="demos" aria-label="Real-world task videos">
   <div id="task-carousel" class="task-examples" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Real-world task videos">
-    <figure class="task-example" role="group" aria-roledescription="slide" aria-label="1 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-01-poster.jpg" aria-label="Robot stacking a blue bowl inside a white bowl"><source src="/page/midivla/videos/robot-task-01.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Stack the bowls.</figcaption></figure>
-    <figure class="task-example" role="group" aria-roledescription="slide" aria-label="2 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-02-poster.jpg" aria-label="Robot placing a carrot on a plate"><source src="/page/midivla/videos/robot-task-02.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the carrot on the plate.</figcaption></figure>
-    <figure class="task-example" role="group" aria-roledescription="slide" aria-label="3 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-03-poster.jpg" aria-label="Robot picking up a test tube from a rack"><source src="/page/midivla/videos/robot-task-03.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Pick up the test tube.</figcaption></figure>
-    <figure class="task-example" role="group" aria-roledescription="slide" aria-label="4 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-04-poster.jpg" aria-label="Robot placing a banana in a basket"><source src="/page/midivla/videos/robot-task-04.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the banana in the basket.</figcaption></figure>
-    <figure class="task-example" role="group" aria-roledescription="slide" aria-label="5 of 5"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-05-poster.jpg" aria-label="Robot placing a cucumber in a basket"><source src="/page/midivla/videos/robot-task-05.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the cucumber in the basket.</figcaption></figure>
+    <figure class="task-example" data-robot="piper" role="group" aria-roledescription="slide" aria-label="1 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-01-poster.jpg" aria-label="Piper stacking a blue bowl inside a white bowl"><source src="/page/midivla/videos/robot-task-01.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Stack the bowls.</figcaption></figure>
+    <figure class="task-example" data-robot="franka" role="group" aria-roledescription="slide" aria-label="2 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-06-poster.jpg?v=franka-light-2" aria-label="Franka knocking down the purple box in a row of three boxes"><source src="/page/midivla/videos/robot-task-06.mp4?v=franka-light-2" type="video/mp4"></video></div><figcaption class="task-instruction">Knock down the purple box.</figcaption></figure>
+    <figure class="task-example" data-robot="piper" role="group" aria-roledescription="slide" aria-label="3 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-02-poster.jpg" aria-label="Piper placing a carrot on a plate"><source src="/page/midivla/videos/robot-task-02.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the carrot on the plate.</figcaption></figure>
+    <figure class="task-example" data-robot="franka" role="group" aria-roledescription="slide" aria-label="4 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-07-poster.jpg?v=franka-light-2" aria-label="Franka picking out the eggplant and placing it in the basket"><source src="/page/midivla/videos/robot-task-07.mp4?v=franka-light-2" type="video/mp4"></video></div><figcaption class="task-instruction">Place the eggplant in the basket.</figcaption></figure>
+    <figure class="task-example" data-robot="piper" role="group" aria-roledescription="slide" aria-label="5 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-03-poster.jpg" aria-label="Piper picking up a test tube from a rack"><source src="/page/midivla/videos/robot-task-03.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Pick up the test tube.</figcaption></figure>
+    <figure class="task-example" data-robot="franka" role="group" aria-roledescription="slide" aria-label="6 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-08-poster.jpg?v=franka-light-2" aria-label="Franka placing a banana in a wooden crate"><source src="/page/midivla/videos/robot-task-08.mp4?v=franka-light-2" type="video/mp4"></video></div><figcaption class="task-instruction">Place the banana in the crate.</figcaption></figure>
+    <figure class="task-example" data-robot="piper" role="group" aria-roledescription="slide" aria-label="7 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-04-poster.jpg" aria-label="Piper placing a banana in a basket"><source src="/page/midivla/videos/robot-task-04.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the banana in the basket.</figcaption></figure>
+    <figure class="task-example" data-robot="franka" role="group" aria-roledescription="slide" aria-label="8 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-09-poster.jpg?v=franka-light-2" aria-label="Franka placing a carrot in a wooden crate"><source src="/page/midivla/videos/robot-task-09.mp4?v=franka-light-2" type="video/mp4"></video></div><figcaption class="task-instruction">Place the carrot in the crate.</figcaption></figure>
+    <figure class="task-example" data-robot="piper" role="group" aria-roledescription="slide" aria-label="9 of 9"><div class="task-video-slot"><video class="task-video" loop muted playsinline preload="metadata" poster="/page/midivla/assets/robot-task-05-poster.jpg" aria-label="Piper placing a cucumber in a basket"><source src="/page/midivla/videos/robot-task-05.mp4" type="video/mp4"></video></div><figcaption class="task-instruction">Place the cucumber in the basket.</figcaption></figure>
   </div>
 </section>
 <div class="story-body" id="findings">
@@ -722,7 +726,13 @@
             and Wang, Chenyang and Zhang, Shengping and Ji, Xiangyang}
 }</code></pre><p class="copy-status" id="copy-status" role="status"></p></section>
 </main>
-<footer class="wrap"><a class="wordmark" href="#overview">MiDiVLA<span class="footer-tag">Learning actions from what we see.</span></a><a href="#overview">Back to top ↑</a></footer>
+<footer id="project-footer" class="wrap project-footer">
+  <div class="footer-identity">
+    <a class="wordmark" href="#overview" aria-label="MiDiVLA project overview">MiDi<span>VLA</span></a>
+    <p class="footer-tag">Learning actions from what we see.</p>
+  </div>
+  <a class="footer-back" href="#overview">Back to top <span aria-hidden="true">↑</span></a>
+</footer>
 <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-header"><h2 id="figure-title">Research figure</h2><div class="dialog-tools"><button type="button" class="icon-button" id="zoom-figure" aria-label="Show figure at full size" title="Show figure at full size" aria-pressed="false"><img class="icon" src="/page/midivla/assets/icons/maximize-2.svg" width="18" height="18" alt=""></button><button type="button" class="icon-button" id="close-figure" aria-label="Close figure" title="Close figure"><img class="icon" src="/page/midivla/assets/icons/x.svg" width="18" height="18" alt=""></button></div></div><div class="dialog-image-wrap"><img id="dialog-image" src="/page/midivla/assets/figure-noise.webp" alt="Original research figure"></div></dialog>
 <noscript><p class="noscript-note">Animation summaries are shown as still figures. <a href="/page/midivla/assets/figure-noise.webp">Finding 1 evidence</a> &middot; <a href="/page/midivla/assets/figure-scalenoise.webp">Finding 2 statistics</a></p></noscript>
 </body>

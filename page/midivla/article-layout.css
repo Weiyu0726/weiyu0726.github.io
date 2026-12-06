@@ -182,6 +182,37 @@ html:has(body.scroll-story) { scroll-padding-top: 64px; }
   letter-spacing: -.03em;
 }
 
+.scroll-story .project-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 32px;
+  padding-block: clamp(30px, 3.4vw, 48px);
+  border-color: var(--article-rule);
+}
+.project-footer .footer-identity { display: grid; justify-items: start; gap: 8px; }
+.scroll-story .project-footer .wordmark { font-size: 22px; line-height: 1.2; }
+.scroll-story .project-footer .footer-tag {
+  display: block;
+  margin: 0;
+  color: var(--article-copy);
+  font: 400 14px/1.55 var(--article-body);
+}
+.scroll-story .project-footer .footer-back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--article-copy);
+  font: 500 14px/1.4 var(--article-body);
+}
+.project-footer .footer-back:hover { text-decoration: underline; }
+@media (max-width: 440px) {
+  .scroll-story .project-footer { grid-template-columns: 1fr; gap: 12px; }
+  .scroll-story .project-footer .footer-back { justify-self: start; }
+}
+
 @media (max-width: 650px) {
   .scroll-story .nav-wrap { min-height: 48px; gap: 12px; }
   .scroll-story .header nav { gap: 1px 10px; }
