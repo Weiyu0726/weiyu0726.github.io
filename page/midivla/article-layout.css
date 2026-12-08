@@ -226,3 +226,7 @@ html:has(body.scroll-story) { scroll-padding-top: 64px; }
   .scroll-story .nav-wrap { width: calc(100% - 22px); gap: 7px; }
   .scroll-story .header nav { gap: 1px 7px; }
 }
+@media (max-width: 340px) {
+  .scroll-story .nav-wrap { width: calc(100% - 14px); gap: 4px; }
+  .scroll-story .header nav { column-gap: 3px; }
+}

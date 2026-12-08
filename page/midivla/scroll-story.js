@@ -666,6 +666,26 @@
     var requestedIndex = null;
     var drag = null;
     var scrollFrame = null;
+    var coastFrame = null;
+    var fingersDown = false;
+    var visible = false;
+    var focused = false;
+    var resumeTimer = null;
+    var autoScroll = null;
+    function refreshAutoScroll() {
+      if (autoScroll) autoScroll.setActive(visible && !document.hidden && !media.matches &&
+        !focused && !drag && !fingersDown && coastFrame === null && resumeTimer === null);
+    }
+    function stopCoast() {
+      if (coastFrame !== null) window.cancelAnimationFrame(coastFrame);
+      coastFrame = null;
+    }
+    function resumeAfterQuiet() {
+      if (!autoScroll) return;
+      if (resumeTimer !== null) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(function () { resumeTimer = null; refreshAutoScroll(); }, 350);
+      refreshAutoScroll();
+    }
     function geometry() {
       return {
         offsets: visualOrder.map(function (item) { return item.offsetLeft - visualOrder[0].offsetLeft; }),
@@ -704,6 +724,28 @@
       visualOrder.forEach(function (item, i) { item.style.order = String(i); });
       return position;
     }
+    function moveToPosition(position) {
+      var left = boundary > 0 && boundary === stride ? wrap(position) : Math.max(0, Math.min(boundary, position));
+      track.scrollLeft = left;
+      return left;
+    }
+    function coast(position, velocity) {
+      if (media.matches || Math.abs(velocity) < 0.12) return;
+      var duration = 280;
+      var distance = velocity * duration / 3;
+      var start;
+      var previous = 0;
+      function tick(time) {
+        if (start === undefined) start = time;
+        var t = Math.min(1, (time - start) / duration);
+        var progress = 1 - Math.pow(1 - t, 3);
+        position = moveToPosition(position + distance * (progress - previous));
+        previous = progress;
+        coastFrame = t < 1 ? window.requestAnimationFrame(tick) : null;
+        if (coastFrame === null) refreshAutoScroll();
+      }
+      coastFrame = window.requestAnimationFrame(tick);
+    }
     function update() {
       scrollFrame = null;
       if (requestedIndex === null) return;
@@ -719,7 +761,9 @@
     track.addEventListener('keydown', function (event) {
       if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
       if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) < 0) return;
-      track.classList.remove('mouse-positioned');
+      stopCoast();
+      focused = true;
+      refreshAutoScroll();
       restoreReadingOrder();
       var current = requestedIndex === null ? index() : requestedIndex;
       var next = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: items.length - 1}[event.key];
@@ -729,51 +773,90 @@
     track.addEventListener('scroll', function () {
       if (requestedIndex !== null && scrollFrame === null) scrollFrame = window.requestAnimationFrame(update);
     }, {passive: true});
-    track.addEventListener('wheel', function () { requestedIndex = null; track.classList.remove('mouse-positioned'); }, {passive: true});
+    track.addEventListener('wheel', function () {
+      requestedIndex = null;
+      stopCoast();
+      resumeAfterQuiet();
+    }, {passive: true});
     track.addEventListener('pointerdown', function (event) {
-      if (event.pointerType !== 'mouse') { track.classList.remove('mouse-positioned'); return; }
-      if (event.button !== 0 || event.target.closest('button, a, video[controls]')) return;
+      var touch = event.pointerType === 'touch';
+      if ((!touch && event.pointerType !== 'mouse') || event.isPrimary === false ||
+          event.button !== 0 || event.target.closest('button, a, video[controls]')) return;
+      stopCoast();
       if (requestedIndex !== null) track.scrollTo({left: track.scrollLeft, behavior: 'instant'});
       requestedIndex = null;
       measureStride();
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, position: track.scrollLeft, active: false};
-      track.setPointerCapture(event.pointerId);
-      event.preventDefault();
+      focused = false;
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, position: track.scrollLeft,
+        touch: touch, active: false, time: event.timeStamp, velocity: 0};
+      refreshAutoScroll();
+      if (!touch) {
+        track.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      }
     });
     track.addEventListener('pointermove', function (event) {
       if (!drag || drag.id !== event.pointerId) return;
       var dx = event.clientX - drag.x;
       if (!drag.active) {
-        if (Math.abs(event.clientY - drag.y) > Math.abs(dx) + 6) { endDrag(event); return; }
-        if (Math.abs(dx) < 6) return;
+        var dy = Math.abs(event.clientY - drag.y);
+        if (Math.max(Math.abs(dx), dy) < 6) return;
+        if (dy > Math.abs(dx)) { endDrag(event); return; }
         drag.active = true;
         track.classList.add('is-dragging');
-        track.classList.add('mouse-positioned');
+        if (drag.touch) track.setPointerCapture(event.pointerId);
       }
       event.preventDefault();
-      drag.position -= dx;
-      drag.position = boundary > 0 && boundary === stride ? wrap(drag.position) : Math.max(0, Math.min(boundary, drag.position));
+      if (drag.touch) {
+        var dt = Math.max(8, event.timeStamp - drag.time);
+        var velocity = Math.max(-2.2, Math.min(2.2, -dx / dt));
+        drag.velocity = 0.7 * velocity + 0.3 * drag.velocity;
+        drag.time = event.timeStamp;
+      }
+      drag.position = moveToPosition(drag.position - dx);
       drag.x = event.clientX;
-      track.scrollLeft = drag.position;
     });
     function endDrag(event) {
       if (!drag || drag.id !== event.pointerId) return;
+      var released = drag;
       drag = null;
       track.classList.remove('is-dragging');
       if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+      if (released.touch && released.active && event.type === 'pointerup' && event.timeStamp - released.time < 90) {
+        coast(released.position, released.velocity);
+      }
+      refreshAutoScroll();
     }
     track.addEventListener('pointerup', endDrag);
     track.addEventListener('pointercancel', endDrag);
-    track.addEventListener('lostpointercapture', endDrag);
-    window.addEventListener('blur', function () { if (drag) endDrag({pointerId: drag.id}); });
+    track.addEventListener('lostpointercapture', function (event) { if (event.target === track) endDrag(event); });
+    // A browser taking over vertical scrolling may cancel its pointer long before the finger lifts.
+    track.addEventListener('touchstart', function (event) {
+      fingersDown = true;
+      stopCoast();
+      if (event.touches.length > 1 && drag) endDrag({pointerId: drag.id});
+      refreshAutoScroll();
+    }, {passive: true});
+    function finishContact(event) {
+      if (!fingersDown || event.touches.length) return;
+      fingersDown = false;
+      resumeAfterQuiet();
+    }
+    window.addEventListener('touchend', finishContact, {passive: true});
+    window.addEventListener('touchcancel', finishContact, {passive: true});
+    function cancelGesture() {
+      stopCoast();
+      fingersDown = false;
+      if (drag) endDrag({pointerId: drag.id});
+      refreshAutoScroll();
+    }
+    window.addEventListener('blur', cancelGesture);
     window.addEventListener('resize', function () { requestedIndex = null; measureStride(); update(); });
+    if (window.PointerEvent) track.classList.add('has-pointer-drag');
     if (window.IntersectionObserver) {
       measureStride();
-      var visible = false;
-      var focused = track.matches(':focus-visible');
-      var interacting = false;
-      var resumeTimer = null;
-      var autoScroll = createTaskAutoScroll({
+      focused = track.matches(':focus-visible');
+      autoScroll = createTaskAutoScroll({
         requestFrame: function (callback) { return window.requestAnimationFrame(callback); },
         cancelFrame: function (id) { window.cancelAnimationFrame(id); },
         readPosition: function () { return track.scrollLeft; },
@@ -781,47 +864,22 @@
         boundary: function () { return boundary; },
         wrap: wrap
       });
-      function refreshAutoScroll() {
-        track.classList.toggle('has-auto-scroll', !media.matches);
-        autoScroll.setActive(visible && !document.hidden && !media.matches && !focused && !interacting);
-      }
-      function pauseInteraction() {
-        window.clearTimeout(resumeTimer);
-        interacting = true;
-        refreshAutoScroll();
-      }
-      function resumeInteraction() {
-        interacting = false;
-        refreshAutoScroll();
-      }
-      function resumeAfterInteraction(event) {
-        window.clearTimeout(resumeTimer);
-        if (event && event.pointerType === 'mouse') resumeInteraction();
-        else resumeTimer = window.setTimeout(resumeInteraction, 350);
-      }
       track.addEventListener('focusin', function (event) { focused = track.matches(':focus-visible') || event.target !== track; refreshAutoScroll(); });
       track.addEventListener('focusout', function (event) { focused = track.contains(event.relatedTarget); refreshAutoScroll(); });
-      track.addEventListener('keydown', function () { focused = true; refreshAutoScroll(); });
-      track.addEventListener('pointerdown', function (event) {
-        if (event.pointerType === 'mouse' && event.button !== 0) return;
-        focused = false;
-        pauseInteraction();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) cancelGesture();
+        else refreshAutoScroll();
       });
-      track.addEventListener('pointerup', resumeAfterInteraction);
-      track.addEventListener('pointercancel', resumeAfterInteraction);
-      track.addEventListener('lostpointercapture', resumeAfterInteraction);
-      window.addEventListener('pointerup', function (event) { if (interacting) resumeAfterInteraction(event); });
-      window.addEventListener('blur', function () { if (interacting) resumeAfterInteraction(); });
-      track.addEventListener('wheel', function () { pauseInteraction(); resumeAfterInteraction(); }, {passive: true});
-      document.addEventListener('visibilitychange', refreshAutoScroll);
       media.addEventListener('change', function () {
-        if (media.matches) restoreReadingOrder();
+        track.classList.toggle('has-auto-scroll', !media.matches);
+        if (media.matches) { cancelGesture(); restoreReadingOrder(); }
         refreshAutoScroll();
       });
       new window.IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         refreshAutoScroll();
       }, {threshold: 0.15}).observe(track);
+      track.classList.toggle('has-auto-scroll', !media.matches);
       refreshAutoScroll();
     }
     update();
