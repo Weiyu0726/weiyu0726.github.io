@@ -22,9 +22,7 @@
 .overview-heading .section-kicker { color: #767c81; font-size: 10px; }
 .project-resources { display: flex; align-items: center; justify-content: center; gap: 26px; margin: 20px 0 28px; }
 .project-resources a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; min-height: 38px; }
-.project-resources a:first-child { background: #272b2e; color: #fff; padding: 9px 17px; border-radius: 5px; }
-.project-resources a:first-child span { margin-left: 12px; }
-.project-resources a:not(:first-child):hover { color: var(--accent); }
+.project-resources a:hover { color: var(--accent); }
 .project-resources .resource-unavailable { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; color: #979b9e; font-size: 13px; cursor: not-allowed; }
 .project-resources .resource-unavailable .icon { opacity: .45; }
 .original-teaser { max-width: 1020px; }
